@@ -1,0 +1,118 @@
+{
+  "demo-local:premier-league-arsenal-liverpool": {
+    "home": {
+      "rotationRisk": 0.18,
+      "restDays": 6,
+      "motivation": 1.2,
+      "lineupConfidence": 0.81,
+      "tacticalNotes": [
+        "Arsenal should control territory early through wide overloads.",
+        "The home press has been more stable than the away mid-block in recent matches."
+      ],
+      "absences": [
+        {
+          "playerName": "Oleksandr Zinchenko",
+          "position": "FB",
+          "status": "doubtful",
+          "impactScore": 0.35,
+          "note": "Fitness managed after minor calf tightness."
+        }
+      ]
+    },
+    "away": {
+      "rotationRisk": 0.27,
+      "restDays": 4,
+      "motivation": 1.0,
+      "lineupConfidence": 0.73,
+      "tacticalNotes": [
+        "Liverpool still carry strong transition threat but may rotate one attacking spot.",
+        "Away build-up can become direct under pressure."
+      ],
+      "absences": [
+        {
+          "playerName": "Ibrahima Konate",
+          "position": "CB",
+          "status": "doubtful",
+          "impactScore": 0.42,
+          "note": "Late decision expected."
+        },
+        {
+          "playerName": "Curtis Jones",
+          "position": "CM",
+          "status": "out",
+          "impactScore": 0.28,
+          "note": "Unavailable."
+        }
+      ]
+    }
+  },
+  "demo-local:premier-league-man-city-newcastle": {
+    "home": {
+      "rotationRisk": 0.12,
+      "restDays": 7,
+      "motivation": 1.4,
+      "lineupConfidence": 0.88,
+      "tacticalNotes": [
+        "Manchester City should dominate possession and territory.",
+        "Set-piece quality remains a strong edge."
+      ],
+      "absences": []
+    },
+    "away": {
+      "rotationRisk": 0.25,
+      "restDays": 5,
+      "motivation": 0.9,
+      "lineupConfidence": 0.77,
+      "tacticalNotes": [
+        "Newcastle will likely defend deeper and look for direct transitions."
+      ],
+      "absences": [
+        {
+          "playerName": "Nick Pope",
+          "position": "GK",
+          "status": "out",
+          "impactScore": 0.54,
+          "note": "Shot-stopping downgrade."
+        }
+      ]
+    }
+  },
+  "demo-local:premier-league-tottenham-chelsea": {
+    "home": {
+      "rotationRisk": 0.31,
+      "restDays": 4,
+      "motivation": 0.9,
+      "lineupConfidence": 0.7,
+      "tacticalNotes": [
+        "Tottenham should keep a high-tempo approach but may leave space behind the full-backs."
+      ],
+      "absences": [
+        {
+          "playerName": "Cristian Romero",
+          "position": "CB",
+          "status": "suspended",
+          "impactScore": 0.47,
+          "note": "Discipline absence."
+        }
+      ]
+    },
+    "away": {
+      "rotationRisk": 0.22,
+      "restDays": 5,
+      "motivation": 0.95,
+      "lineupConfidence": 0.76,
+      "tacticalNotes": [
+        "Chelsea may play more conservatively away and rely on transition speed."
+      ],
+      "absences": [
+        {
+          "playerName": "Reece James",
+          "position": "FB",
+          "status": "doubtful",
+          "impactScore": 0.39,
+          "note": "Managed availability."
+        }
+      ]
+    }
+  }
+}

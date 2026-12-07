@@ -1,0 +1,2237 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #080807;
+  --color-bg-elevated: #12110f;
+  --color-panel: rgba(22, 20, 18, 0.92);
+  --color-panel-strong: rgba(28, 26, 22, 0.97);
+  --color-panel-soft: rgba(245, 240, 231, 0.03);
+  --color-ink: #f4efe4;
+  --color-copy: #ddd4c4;
+  --color-muted: #9b9386;
+  --color-soft: #756f65;
+  --color-line: rgba(244, 239, 228, 0.09);
+  --color-line-strong: rgba(244, 239, 228, 0.16);
+  --color-signal: #c7fb45;
+  --color-signal-strong: #ebffad;
+  --color-warning: #f9a84a;
+  --color-danger: #fb6674;
+  --shadow-broadcast: 0 30px 80px rgba(0, 0, 0, 0.36);
+  color: var(--color-copy);
+  background:
+    radial-gradient(circle at top left, rgba(199, 251, 69, 0.06), transparent 20rem),
+    radial-gradient(circle at 84% 12%, rgba(255, 255, 255, 0.055), transparent 24rem),
+    linear-gradient(180deg, #080807 0%, #0d0c0a 52%, #12110f 100%);
+  font-family: "Instrument Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-copy);
+  background:
+    radial-gradient(circle at top left, rgba(199, 251, 69, 0.05), transparent 20rem),
+    radial-gradient(circle at 86% 0%, rgba(255, 255, 255, 0.05), transparent 24rem),
+    linear-gradient(180deg, #080807 0%, #0d0c0a 52%, #12110f 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+[data-display-heading="true"] {
+  font-family: "Syne", sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(199, 251, 69, 0.28);
+  color: #0b0a07;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell-stage {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  color: var(--color-copy);
+}
+
+.app-shell-stage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(199, 251, 69, 0.035), transparent 22rem),
+    radial-gradient(circle at 82% 8%, rgba(255, 255, 255, 0.04), transparent 30rem),
+    radial-gradient(circle at 50% 120%, rgba(199, 251, 69, 0.05), transparent 30rem);
+  pointer-events: none;
+}
+
+.app-shell-stage::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.07) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(255, 255, 255, 0.04) 0.8px, transparent 0.8px);
+  background-position: 0 0, 16px 16px;
+  background-size: 32px 32px;
+  mix-blend-mode: soft-light;
+  opacity: 0.12;
+  animation: grain-shift 12s steps(6) infinite;
+  pointer-events: none;
+}
+
+.app-shell-content {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell-home::before {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(199, 251, 69, 0.08), transparent 24rem),
+    radial-gradient(circle at 84% 16%, rgba(255, 255, 255, 0.07), transparent 30rem),
+    radial-gradient(circle at 50% 110%, rgba(199, 251, 69, 0.07), transparent 34rem);
+}
+
+.app-shell-analysis::before {
+  background:
+    radial-gradient(circle at 78% 10%, rgba(199, 251, 69, 0.04), transparent 22rem),
+    radial-gradient(circle at 0% 40%, rgba(255, 255, 255, 0.03), transparent 28rem);
+}
+
+.broadcast-header {
+  border-bottom: 1px solid rgba(244, 239, 228, 0.06);
+  backdrop-filter: blur(24px);
+}
+
+.terminal-mono,
+.intel-kicker {
+  font-family: "Instrument Sans", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.intel-kicker {
+  font-size: var(--text-eyebrow);
+  color: rgba(199, 251, 69, 0.9);
+}
+
+.terminal-display {
+  font-family: "Syne", sans-serif;
+}
+
+.intel-section,
+.broadcast-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background:
+    linear-gradient(180deg, rgba(21, 19, 17, 0.92), rgba(11, 10, 9, 0.98)),
+    rgba(22, 20, 18, 0.92);
+  box-shadow: var(--shadow-broadcast);
+}
+
+.intel-section::before,
+.broadcast-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 30%, rgba(199, 251, 69, 0.04)),
+    linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.02));
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.broadcast-card.overflow-visible,
+.ui-card.overflow-visible {
+  overflow: visible;
+  isolation: isolate;
+  z-index: 5;
+}
+
+.intel-panel,
+.broadcast-panel {
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.broadcast-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.broadcast-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 239, 228, 0.16), transparent);
+}
+
+.broadcast-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(244, 239, 228, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.72rem 1rem;
+}
+
+.broadcast-select {
+  appearance: none;
+  color-scheme: dark;
+  border-color: rgba(244, 239, 228, 0.1);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+    radial-gradient(circle at top right, rgba(199, 251, 69, 0.08), transparent 42%),
+    rgba(8, 8, 7, 0.42);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+    radial-gradient(circle at top right, rgba(199, 251, 69, 0.08), transparent 42%),
+    linear-gradient(45deg, transparent 50%, rgba(244, 239, 228, 0.82) 50%),
+    linear-gradient(135deg, rgba(244, 239, 228, 0.82) 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position:
+    0 0,
+    0 0,
+    calc(100% - 1.6rem) calc(50% - 0.17rem),
+    calc(100% - 1.15rem) calc(50% - 0.17rem);
+  background-size:
+    auto,
+    auto,
+    0.5rem 0.5rem,
+    0.5rem 0.5rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.broadcast-select:hover {
+  border-color: rgba(199, 251, 69, 0.2);
+  background-color: rgba(10, 10, 9, 0.62);
+}
+
+.broadcast-select:focus {
+  background-color: rgba(10, 10, 9, 0.72);
+}
+
+.broadcast-select option,
+.broadcast-select optgroup {
+  background: #13110f;
+  color: var(--color-ink);
+  font-family: "Instrument Sans", sans-serif;
+}
+
+.broadcast-select option {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.98rem;
+}
+
+.broadcast-select option:checked,
+.broadcast-select option:hover,
+.broadcast-select option:focus {
+  background: linear-gradient(180deg, rgba(199, 251, 69, 0.16), rgba(199, 251, 69, 0.1));
+  color: var(--color-ink);
+}
+
+.broadcast-select option[value=""] {
+  color: var(--color-muted);
+}
+
+.league-picker {
+  position: relative;
+  z-index: 1;
+}
+
+.league-picker--open {
+  z-index: 40;
+}
+
+.league-picker-trigger {
+  position: relative;
+  display: flex;
+  height: 3rem;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.11);
+  border-radius: 1.1rem;
+  padding: 0.7rem 1rem 0.68rem 0.95rem;
+  color: var(--color-ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)),
+    radial-gradient(circle at top right, rgba(199, 251, 69, 0.1), transparent 42%),
+    rgba(8, 8, 7, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 34px rgba(0, 0, 0, 0.18);
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.league-picker-trigger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 28%, rgba(199, 251, 69, 0.05)),
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.league-picker-trigger:hover {
+  transform: translateY(-1px);
+  border-color: rgba(199, 251, 69, 0.26);
+}
+
+.league-picker-trigger:focus-visible {
+  outline: 2px solid rgba(199, 251, 69, 0.42);
+  outline-offset: 3px;
+}
+
+.league-picker-trigger--domestic {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top right, rgba(199, 251, 69, 0.12), transparent 42%),
+    rgba(12, 12, 10, 0.62);
+}
+
+.league-picker-trigger--european {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top right, rgba(134, 184, 255, 0.18), transparent 40%),
+    rgba(10, 11, 16, 0.74);
+}
+
+.league-picker-trigger--international {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top right, rgba(224, 177, 83, 0.2), transparent 42%),
+    radial-gradient(circle at bottom left, rgba(64, 119, 86, 0.14), transparent 48%),
+    rgba(12, 14, 10, 0.76);
+}
+
+.league-picker-trigger--accent-europa {
+  border-color: rgba(255, 151, 61, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at top right, rgba(255, 151, 61, 0.2), transparent 40%),
+    rgba(18, 12, 8, 0.78);
+}
+
+.league-picker-trigger--accent-europa:hover {
+  border-color: rgba(255, 151, 61, 0.28);
+}
+
+.league-picker-trigger--accent-europa .league-picker-label {
+  color: rgba(255, 211, 166, 0.92);
+}
+
+.league-picker-trigger--accent-europa .league-picker-arrow {
+  border-right-color: rgba(255, 214, 176, 0.92);
+  border-bottom-color: rgba(255, 214, 176, 0.92);
+}
+
+.league-picker-trigger--accent-worldcup {
+  border-color: rgba(224, 177, 83, 0.28);
+  background:
+    linear-gradient(135deg, rgba(224, 177, 83, 0.13), rgba(255, 255, 255, 0.03)),
+    radial-gradient(circle at top right, rgba(237, 210, 148, 0.18), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(36, 91, 62, 0.22), transparent 44%),
+    rgba(11, 14, 10, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 36px rgba(57, 42, 9, 0.18);
+}
+
+.league-picker-trigger--accent-worldcup:hover {
+  border-color: rgba(237, 210, 148, 0.38);
+}
+
+.league-picker-trigger--accent-worldcup .league-picker-label {
+  color: rgba(237, 210, 148, 0.92);
+}
+
+.league-picker-trigger--accent-worldcup .league-picker-arrow {
+  border-right-color: rgba(237, 210, 148, 0.92);
+  border-bottom-color: rgba(237, 210, 148, 0.92);
+}
+
+.league-picker-trigger--accent-domestic {
+  border-color: rgba(199, 251, 69, 0.28);
+  background:
+    linear-gradient(135deg, rgba(199, 251, 69, 0.12), rgba(255, 255, 255, 0.03)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)),
+    radial-gradient(circle at top right, rgba(199, 251, 69, 0.18), transparent 40%),
+    rgba(12, 14, 8, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.league-picker-trigger--accent-domestic:hover {
+  border-color: rgba(199, 251, 69, 0.38);
+}
+
+.league-picker-trigger--accent-domestic .league-picker-label {
+  color: rgba(215, 255, 113, 0.92);
+}
+
+.league-picker-trigger--accent-domestic .league-picker-arrow {
+  border-right-color: rgba(199, 251, 69, 0.92);
+  border-bottom-color: rgba(199, 251, 69, 0.92);
+}
+
+.league-picker-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.league-picker-trigger-glyph {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  transform: scale(1);
+}
+
+.league-picker-label {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-signal-strong);
+}
+
+.league-picker-value {
+  font-family: "Syne", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-ink);
+}
+
+.league-picker-meta {
+  display: none;
+}
+
+.league-picker-arrow {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-right: 2px solid rgba(244, 239, 228, 0.86);
+  border-bottom: 2px solid rgba(244, 239, 228, 0.86);
+  transform: rotate(45deg) translateY(-0.18rem);
+  transition: transform 180ms ease;
+}
+
+.league-picker-trigger[aria-expanded="true"] .league-picker-arrow {
+  transform: rotate(225deg) translateY(-0.02rem);
+}
+
+.league-picker-menu {
+  position: absolute;
+  inset: calc(100% + 0.65rem) 0 auto;
+  z-index: 25;
+  min-width: 100%;
+  width: min(38rem, calc(100vw - 2.5rem));
+  max-width: calc(100vw - 2.5rem);
+}
+
+.league-picker-menu-shell {
+  /* Safety net for every viewport: the menu can never run past the fold. On
+     desktop the two-column layout is ~560px so this never engages; on narrow
+     screens, where all 11 leagues must stack, the list scrolls inside the
+     menu instead of pushing the page down behind an open dropdown. */
+  max-height: min(70vh, 46rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 239, 228, 0.18) transparent;
+  border: 1px solid rgba(244, 239, 228, 0.12);
+  border-radius: 1.8rem;
+  background:
+    linear-gradient(180deg, rgba(16, 15, 13, 0.98), rgba(9, 8, 7, 0.98)),
+    rgba(16, 15, 13, 0.96);
+  box-shadow:
+    0 36px 70px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+}
+
+.league-picker-group {
+  position: relative;
+  padding: 0.85rem;
+}
+
+.league-picker-group + .league-picker-group {
+  border-top: 1px solid rgba(244, 239, 228, 0.08);
+}
+
+.league-picker-group--domestic {
+  background:
+    linear-gradient(180deg, rgba(199, 251, 69, 0.035), transparent 58%),
+    rgba(255, 255, 255, 0.01);
+}
+
+.league-picker-group--european {
+  background:
+    radial-gradient(circle at top right, rgba(134, 184, 255, 0.12), transparent 45%),
+    linear-gradient(180deg, rgba(18, 24, 43, 0.42), rgba(7, 8, 13, 0.08));
+}
+
+.league-picker-group--international {
+  background:
+    radial-gradient(circle at top right, rgba(224, 177, 83, 0.18), transparent 42%),
+    radial-gradient(circle at bottom left, rgba(41, 101, 70, 0.16), transparent 45%),
+    linear-gradient(180deg, rgba(20, 17, 10, 0.66), rgba(7, 10, 8, 0.34));
+}
+
+.league-picker-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.2rem 0.2rem 0.65rem;
+}
+
+.league-picker-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.league-picker-group-glyph {
+  flex: none;
+}
+
+.league-picker-group-heading .league-glyph {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.league-picker-group-eyebrow {
+  margin: 0;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 228, 0.5);
+}
+
+.league-picker-group-title {
+  margin: 0.15rem 0 0;
+  font-family: "Syne", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.league-picker-group--domestic .league-picker-group-title {
+  color: #d7ff71;
+}
+
+.league-picker-group--european .league-picker-group-title {
+  color: #d7e6ff;
+  font-style: italic;
+  text-shadow: 0 0 20px rgba(134, 184, 255, 0.16);
+}
+
+.league-picker-group--international .league-picker-group-title {
+  color: #edd294;
+  text-shadow: 0 0 20px rgba(224, 177, 83, 0.18);
+}
+
+.league-picker-group-description {
+  margin: 0;
+  max-width: 13rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: right;
+  color: rgba(244, 239, 228, 0.56);
+}
+
+.league-picker-group-grid {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.league-picker-group--domestic .league-picker-group-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.league-picker-group--european .league-picker-group-grid {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.league-picker-group--international .league-picker-group-grid {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.league-picker-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 0.85rem;
+  padding: 0.55rem 0.7rem;
+  background: rgba(255, 255, 255, 0.025);
+  text-align: left;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.league-picker-option-glyph {
+  flex: none;
+}
+
+.league-picker-option:hover {
+  transform: translateX(2px);
+  border-color: rgba(244, 239, 228, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.league-picker-option:focus-visible {
+  outline: 2px solid rgba(199, 251, 69, 0.36);
+  outline-offset: 2px;
+}
+
+.league-picker-option--selected {
+  border-color: rgba(199, 251, 69, 0.28);
+  background:
+    linear-gradient(135deg, rgba(199, 251, 69, 0.12), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.04);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+}
+
+.league-picker-group--european .league-picker-option--selected {
+  border-color: rgba(134, 184, 255, 0.32);
+  background:
+    linear-gradient(135deg, rgba(134, 184, 255, 0.16), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 38px rgba(16, 36, 73, 0.24);
+}
+
+.league-picker-group--domestic .league-picker-option {
+  align-items: center;
+  min-height: 3.4rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.league-picker-group--domestic .league-picker-option-glyph.league-glyph {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.league-picker-group--domestic .league-picker-option-glyph .league-glyph-mark {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.league-picker-group--domestic .league-picker-option-name {
+  font-size: 0.98rem;
+  line-height: 1.06;
+}
+
+.league-picker-group--domestic .league-picker-option-note {
+  display: none;
+}
+
+.league-picker-group--european {
+  padding-top: 0.85rem;
+  background:
+    radial-gradient(circle at top left, rgba(111, 159, 255, 0.15), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(255, 140, 56, 0.12), transparent 38%),
+    linear-gradient(180deg, rgba(12, 15, 22, 0.94), rgba(8, 10, 16, 0.88));
+}
+
+.league-picker-group--european .league-picker-group-header {
+  padding-top: 0.1rem;
+}
+
+.league-picker-group--european .league-picker-group-description {
+  max-width: 15rem;
+}
+
+.league-picker-group--european .league-picker-option {
+  position: relative;
+  overflow: hidden;
+  min-height: 3.6rem;
+  padding: 0.6rem 0.75rem;
+  border-color: rgba(199, 251, 69, 0.12);
+  background:
+    linear-gradient(135deg, rgba(199, 251, 69, 0.08), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 28px rgba(0, 0, 0, 0.16);
+}
+
+.league-picker-group--european .league-picker-option::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.league-picker-group--european .league-picker-option::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.75rem 0.5rem 3.6rem;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), transparent 68%);
+}
+
+.league-picker-group--european .league-picker-option--accent-champions::before {
+  background:
+    linear-gradient(90deg, rgba(126, 175, 255, 0.18), transparent 22%),
+    radial-gradient(circle at 88% 24%, rgba(112, 169, 255, 0.14), transparent 26%);
+}
+
+.league-picker-group--european .league-picker-option--accent-champions {
+  border-color: rgba(134, 184, 255, 0.16);
+  background:
+    linear-gradient(135deg, rgba(134, 184, 255, 0.09), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.03);
+}
+
+.league-picker-group--european .league-picker-option--accent-europa::before {
+  background:
+    linear-gradient(90deg, rgba(255, 154, 71, 0.22), transparent 22%),
+    radial-gradient(circle at 88% 24%, rgba(255, 148, 58, 0.14), transparent 26%);
+}
+
+.league-picker-group--european .league-picker-option--accent-europa {
+  border-color: rgba(255, 151, 61, 0.18);
+  background:
+    linear-gradient(135deg, rgba(255, 151, 61, 0.1), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.03);
+}
+
+.league-picker-group--international {
+  padding-top: 0.85rem;
+}
+
+.league-picker-group--international .league-picker-group-description {
+  max-width: 15rem;
+}
+
+.league-picker-group--international .league-picker-option {
+  position: relative;
+  overflow: hidden;
+  min-height: 3.6rem;
+  padding: 0.6rem 0.75rem;
+  border-color: rgba(224, 177, 83, 0.18);
+  background:
+    linear-gradient(135deg, rgba(224, 177, 83, 0.1), rgba(255, 255, 255, 0.03)),
+    radial-gradient(circle at 86% 24%, rgba(48, 110, 76, 0.16), transparent 28%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.league-picker-group--international .league-picker-option::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.86;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(224, 177, 83, 0.22), transparent 24%),
+    radial-gradient(circle at 88% 24%, rgba(237, 210, 148, 0.15), transparent 26%);
+}
+
+.league-picker-group--international .league-picker-option::after {
+  content: "";
+  position: absolute;
+  inset: auto 1.1rem 0.85rem 4.9rem;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(237, 210, 148, 0.22), transparent 68%);
+}
+
+.league-picker-group--international .league-picker-option:hover {
+  transform: translateX(4px);
+  border-color: rgba(237, 210, 148, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 34px rgba(74, 53, 12, 0.22);
+}
+
+.league-picker-group--international .league-picker-option--selected {
+  border-color: rgba(237, 210, 148, 0.38);
+  background:
+    linear-gradient(135deg, rgba(224, 177, 83, 0.2), rgba(255, 255, 255, 0.03)),
+    radial-gradient(circle at bottom left, rgba(37, 101, 68, 0.22), transparent 42%),
+    rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 38px rgba(74, 53, 12, 0.28);
+}
+
+.league-picker-group--international .league-picker-option > div,
+.league-picker-group--international .league-picker-option-glyph,
+.league-picker-group--international .league-picker-option-mark {
+  position: relative;
+  z-index: 1;
+}
+
+.league-picker-group--international .league-picker-option-name {
+  font-size: 1.16rem;
+}
+
+.league-picker-group--international .league-picker-option-region {
+  color: rgba(237, 210, 148, 0.8);
+}
+
+.league-picker-group--international .league-picker-option-note {
+  max-width: 22rem;
+  color: rgba(244, 239, 228, 0.74);
+}
+
+.league-picker-group--european .league-picker-option:hover {
+  transform: translateX(4px);
+}
+
+.league-picker-group--european .league-picker-option--accent-champions:hover {
+  border-color: rgba(134, 184, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 34px rgba(32, 60, 112, 0.18);
+}
+
+.league-picker-group--european .league-picker-option--accent-europa:hover {
+  border-color: rgba(255, 151, 61, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 34px rgba(103, 48, 15, 0.22);
+}
+
+.league-picker-group--european .league-picker-option-name {
+  font-size: 1.16rem;
+}
+
+.league-picker-group--european .league-picker-option > div {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.league-picker-group--european .league-picker-option-glyph,
+.league-picker-group--european .league-picker-option-mark {
+  position: relative;
+  z-index: 1;
+}
+
+.league-picker-group--european .league-picker-option-region,
+.league-picker-group--european .league-picker-option-note {
+  transition: color 150ms ease;
+}
+
+.league-picker-group--european .league-picker-option--accent-champions .league-picker-option-region {
+  color: rgba(196, 220, 255, 0.78);
+}
+
+.league-picker-group--european .league-picker-option--accent-champions .league-picker-option-note {
+  color: rgba(221, 233, 255, 0.72);
+}
+
+.league-picker-group--european .league-picker-option--accent-europa .league-picker-option-region {
+  color: rgba(255, 210, 167, 0.8);
+}
+
+.league-picker-group--european .league-picker-option--accent-europa .league-picker-option-note {
+  color: rgba(255, 226, 199, 0.74);
+}
+
+.league-picker-group--european .league-picker-option-note {
+  max-width: 22rem;
+}
+
+.league-picker-option-region {
+  margin: 0;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 228, 0.46);
+}
+
+.league-picker-option-name {
+  margin: 0.22rem 0 0;
+  font-family: "Syne", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+}
+
+.league-picker-option-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.76rem;
+  color: rgba(244, 239, 228, 0.62);
+}
+
+.league-picker-option-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.7rem;
+  border: 1px solid rgba(244, 239, 228, 0.12);
+  border-radius: 999px;
+  padding: 0.4rem 0.65rem;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 228, 0.7);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.league-picker-option--selected .league-picker-option-mark {
+  border-color: rgba(199, 251, 69, 0.28);
+  color: #101008;
+  background: rgba(199, 251, 69, 0.88);
+}
+
+.league-picker-group--european .league-picker-option--selected .league-picker-option-mark {
+  border-color: rgba(134, 184, 255, 0.3);
+  color: #09101a;
+  background: rgba(192, 221, 255, 0.92);
+}
+
+.league-picker-group--international .league-picker-option--selected .league-picker-option-mark {
+  border-color: rgba(237, 210, 148, 0.34);
+  color: #171306;
+  background: rgba(237, 210, 148, 0.94);
+}
+
+.league-picker-group--european .league-picker-option--accent-europa.league-picker-option--selected {
+  border-color: rgba(255, 151, 61, 0.34);
+  background:
+    linear-gradient(135deg, rgba(255, 151, 61, 0.18), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 38px rgba(96, 43, 12, 0.28);
+}
+
+.league-picker-group--european .league-picker-option--accent-europa.league-picker-option--selected .league-picker-option-mark {
+  border-color: rgba(255, 151, 61, 0.32);
+  color: #1a0d05;
+  background: rgba(255, 182, 118, 0.94);
+}
+
+.league-glyph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 228, 0.1);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.08), transparent 40%),
+    rgba(255, 255, 255, 0.025);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 22px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.league-glyph svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: visible;
+}
+
+.league-glyph--domestic {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.08), transparent 40%),
+    radial-gradient(circle at 70% 20%, rgba(199, 251, 69, 0.12), transparent 38%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.league-glyph--champions,
+.league-glyph--european {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.09), transparent 40%),
+    radial-gradient(circle at 70% 20%, rgba(134, 184, 255, 0.18), transparent 40%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.league-glyph--europa {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.09), transparent 40%),
+    radial-gradient(circle at 70% 20%, rgba(255, 151, 61, 0.22), transparent 40%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.league-glyph--worldcup {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 40%),
+    radial-gradient(circle at 70% 20%, rgba(224, 177, 83, 0.26), transparent 40%),
+    radial-gradient(circle at 28% 78%, rgba(40, 103, 70, 0.2), transparent 42%),
+    rgba(255, 255, 255, 0.035);
+}
+
+.league-glyph-ring {
+  position: absolute;
+  inset: 0.28rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 228, 0.13);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.league-glyph-core {
+  position: absolute;
+  inset: 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.league-glyph-mark {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  background-color: var(--color-signal);
+  filter:
+    drop-shadow(0 0 10px rgba(199, 251, 69, 0.2))
+    drop-shadow(0 0 18px rgba(199, 251, 69, 0.08));
+  -webkit-mask-image: var(--league-logo-mask);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: var(--league-logo-mask);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    filter 160ms ease;
+}
+
+.league-glyph--champions .league-glyph-mark,
+.league-glyph--european .league-glyph-mark {
+  background-color: #bfdcff;
+  filter:
+    drop-shadow(0 0 10px rgba(134, 184, 255, 0.28))
+    drop-shadow(0 0 18px rgba(134, 184, 255, 0.12));
+}
+
+.league-glyph--europa .league-glyph-mark {
+  background-color: #ff9f45;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 151, 61, 0.28))
+    drop-shadow(0 0 18px rgba(255, 151, 61, 0.12));
+}
+
+.league-glyph--worldcup .league-glyph-mark {
+  background-color: #edd294;
+  filter:
+    drop-shadow(0 0 10px rgba(224, 177, 83, 0.3))
+    drop-shadow(0 0 18px rgba(40, 103, 70, 0.14));
+}
+
+.league-glyph-mark--fallback {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 60% 40%, rgba(199, 251, 69, 0.98), rgba(199, 251, 69, 0.35) 62%, transparent 64%),
+    radial-gradient(circle at 34% 60%, rgba(199, 251, 69, 0.22), transparent 54%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.league-glyph--champions .league-glyph-mark--fallback,
+.league-glyph--european .league-glyph-mark--fallback {
+  background:
+    radial-gradient(circle at 60% 40%, rgba(191, 220, 255, 0.98), rgba(191, 220, 255, 0.34) 62%, transparent 64%),
+    radial-gradient(circle at 34% 60%, rgba(191, 220, 255, 0.24), transparent 54%);
+}
+
+.league-glyph--europa .league-glyph-mark--fallback {
+  background:
+    radial-gradient(circle at 60% 40%, rgba(255, 159, 69, 0.98), rgba(255, 159, 69, 0.36) 62%, transparent 64%),
+    radial-gradient(circle at 34% 60%, rgba(255, 159, 69, 0.24), transparent 54%);
+}
+
+.league-glyph--worldcup .league-glyph-mark--fallback {
+  background:
+    radial-gradient(circle at 60% 40%, rgba(237, 210, 148, 0.98), rgba(237, 210, 148, 0.38) 62%, transparent 64%),
+    radial-gradient(circle at 34% 60%, rgba(40, 103, 70, 0.28), transparent 54%);
+}
+
+.league-glyph-img {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+}
+
+.league-picker-group--domestic .league-picker-group-glyph .league-glyph-img {
+  width: 70%;
+  height: 70%;
+}
+
+.league-picker-trigger-glyph .league-glyph-img {
+  width: 75%;
+  height: 75%;
+}
+
+.league-picker-option:hover .league-glyph,
+.league-picker-option--selected .league-glyph,
+.league-picker-trigger:hover .league-glyph {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.league-picker-option--selected .league-glyph {
+  border-color: rgba(244, 239, 228, 0.16);
+}
+
+.league-picker-option:hover .league-glyph-mark,
+.league-picker-option--selected .league-glyph-mark,
+.league-picker-trigger:hover .league-glyph-mark {
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .league-picker-menu {
+    width: min(100%, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .league-picker-group--domestic .league-picker-group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .league-picker-group--european .league-picker-option,
+  .league-picker-group--international .league-picker-option {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.85rem 0.95rem;
+  }
+
+  .league-picker-group--european .league-picker-option-mark,
+  .league-picker-group--international .league-picker-option-mark {
+    margin-left: 3.65rem;
+  }
+}
+
+.broadcast-dot {
+  height: 0.52rem;
+  width: 0.52rem;
+  border-radius: 999px;
+  background: var(--color-signal);
+  box-shadow: 0 0 18px rgba(199, 251, 69, 0.5);
+}
+
+.broadcast-dot-live {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+.broadcast-radar {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.1);
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at center, rgba(199, 251, 69, 0.08), transparent 55%),
+    linear-gradient(180deg, rgba(14, 13, 12, 0.88), rgba(10, 9, 8, 0.96));
+}
+
+.broadcast-radar::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  pointer-events: none;
+}
+
+.broadcast-radar::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(199, 251, 69, 0.3) 55deg, transparent 105deg);
+  opacity: 0.45;
+  animation: radar-sweep 7s linear infinite;
+  pointer-events: none;
+}
+
+.broadcast-sheet {
+  border: 1px solid rgba(244, 239, 228, 0.12);
+  background:
+    linear-gradient(180deg, rgba(19, 17, 15, 0.98), rgba(10, 10, 9, 0.98)),
+    rgba(19, 17, 15, 0.98);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.56);
+}
+
+.broadcast-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.broadcast-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-140%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.12) 50%, transparent 80%);
+  animation: sheen-pass 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.broadcast-noise {
+  position: relative;
+}
+
+.broadcast-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(255, 255, 255, 0.05) 0.8px, transparent 0.8px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+  opacity: 0.06;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.terminal-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.terminal-ticker-track {
+  display: inline-flex;
+  min-width: max-content;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.65rem 0;
+  color: rgba(232, 227, 217, 0.72);
+  animation: terminal-ticker-scroll 26s linear infinite;
+}
+
+.terminal-ticker-item {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.terminal-ticker-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0.32rem;
+  width: 0.32rem;
+  border-radius: 999px;
+  background: rgba(199, 251, 69, 0.9);
+  transform: translateY(-50%);
+  box-shadow: 0 0 12px rgba(199, 251, 69, 0.38);
+}
+
+.terminal-button-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-135%);
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.2) 48%, transparent 100%);
+  transition: transform 0.45s ease;
+}
+
+.terminal-button-shimmer:hover::after {
+  transform: translateX(135%);
+}
+
+.app-loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, rgba(199, 251, 69, 0.08), transparent 30%),
+    rgba(8, 8, 7, 0.74);
+  backdrop-filter: blur(10px);
+}
+
+.app-loader-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.app-loader-bar {
+  height: 2px;
+  width: min(16rem, 42vw);
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.app-loader-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 36%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--color-signal), transparent);
+  animation: loader-slide 1.35s ease-in-out infinite;
+}
+
+.fixture-skeleton {
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 1.8rem;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.03);
+  background-size: 220% 100%;
+  animation: shimmer-block 1.8s ease-in-out infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.analysis-loader-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.analysis-loader-stage,
+.analysis-loader-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 1.6rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent),
+    rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.analysis-loader-stage {
+  padding: 1rem;
+}
+
+.analysis-loader-pitch {
+  position: relative;
+  min-height: 17rem;
+  overflow: hidden;
+  border-radius: 1.3rem;
+  background:
+    radial-gradient(circle at center, rgba(199, 251, 69, 0.1), transparent 48%),
+    linear-gradient(180deg, rgba(14, 14, 12, 0.95), rgba(9, 9, 8, 0.98));
+}
+
+.analysis-loader-pitch::before,
+.analysis-loader-pitch::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  inset: 12% 22%;
+}
+
+.analysis-loader-pitch::after {
+  inset: 5%;
+  border-radius: 1.3rem;
+}
+
+.analysis-loader-scan {
+  position: absolute;
+  inset: -20% -10%;
+  background: linear-gradient(180deg, transparent 0%, rgba(199, 251, 69, 0.16) 48%, transparent 100%);
+  opacity: 0.65;
+  animation: analysis-scan 3.1s ease-in-out infinite;
+}
+
+.analysis-loader-line {
+  position: absolute;
+  background: rgba(244, 239, 228, 0.08);
+}
+
+.analysis-loader-line-x {
+  inset-inline: 10%;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.analysis-loader-line-y {
+  left: 50%;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.analysis-loader-node {
+  position: absolute;
+  z-index: 1;
+  border-radius: 999px;
+}
+
+.analysis-loader-node-home,
+.analysis-loader-node-away {
+  height: 1rem;
+  width: 1rem;
+  background: var(--color-signal);
+  box-shadow: 0 0 22px rgba(199, 251, 69, 0.42);
+}
+
+.analysis-loader-node-home {
+  left: 17%;
+  top: 26%;
+}
+
+.analysis-loader-node-away {
+  right: 17%;
+  top: 22%;
+}
+
+.analysis-loader-node-ball {
+  left: 48%;
+  bottom: 20%;
+  height: 0.82rem;
+  width: 0.82rem;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
+}
+
+.analysis-loader-overlay {
+  position: absolute;
+  inset: auto 1rem 1rem 1rem;
+  z-index: 2;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 1.1rem;
+  background: rgba(8, 8, 7, 0.72);
+  padding: 1rem 1.05rem;
+  backdrop-filter: blur(12px);
+}
+
+.analysis-loader-card {
+  padding: 1.1rem;
+}
+
+.analysis-loader-chip {
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.85rem 0.95rem;
+  color: var(--color-copy);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.analysis-loader-barline {
+  position: relative;
+  overflow: hidden;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.analysis-loader-barline span {
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--color-signal), rgba(255, 255, 255, 0.85), transparent);
+}
+
+.analysis-stage-rail {
+  position: sticky;
+  top: 6rem;
+}
+
+.login-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.1);
+  background:
+    radial-gradient(circle at top left, rgba(199, 251, 69, 0.12), transparent 24rem),
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.08), transparent 22rem),
+    linear-gradient(180deg, rgba(19, 17, 15, 0.97), rgba(10, 10, 9, 0.99));
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.42);
+}
+
+.login-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(130deg, rgba(255, 255, 255, 0.06), transparent 24%, transparent 72%, rgba(199, 251, 69, 0.05)),
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.04), transparent 24rem);
+  pointer-events: none;
+}
+
+.login-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 7.5rem 7.5rem;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent 82%);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.login-stage-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.login-visual-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  background:
+    radial-gradient(circle at top right, rgba(199, 251, 69, 0.12), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+    rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.login-visual-shell::after {
+  content: "";
+  position: absolute;
+  inset: auto -18% 18% 44%;
+  height: 10rem;
+  background: radial-gradient(circle, rgba(199, 251, 69, 0.11), transparent 70%);
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.login-orbit {
+  position: relative;
+  min-height: 19rem;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 1.7rem;
+  background:
+    radial-gradient(circle at center, rgba(199, 251, 69, 0.12), transparent 46%),
+    linear-gradient(180deg, rgba(14, 14, 12, 0.96), rgba(9, 9, 8, 0.98));
+}
+
+.login-orbit-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244, 239, 228, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 239, 228, 0.08) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), transparent 88%);
+  opacity: 0.22;
+}
+
+.login-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.login-orbit-ring-outer {
+  height: 15.5rem;
+  width: 15.5rem;
+  animation: login-ring-pulse 5.6s ease-in-out infinite;
+}
+
+.login-orbit-ring-inner {
+  height: 9rem;
+  width: 9rem;
+  animation: login-ring-pulse 5.6s ease-in-out infinite reverse;
+}
+
+.login-orbit-sweep {
+  position: absolute;
+  inset: -42%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(199, 251, 69, 0.22) 58deg, transparent 112deg);
+  opacity: 0.48;
+  animation: radar-sweep 7.6s linear infinite;
+}
+
+.login-orbit-node {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.login-orbit-node-home,
+.login-orbit-node-away {
+  height: 0.95rem;
+  width: 0.95rem;
+  background: var(--color-signal);
+  box-shadow: 0 0 20px rgba(199, 251, 69, 0.45);
+  animation: login-node-drift 5.8s ease-in-out infinite;
+}
+
+.login-orbit-node-home {
+  left: 24%;
+  top: 30%;
+}
+
+.login-orbit-node-away {
+  right: 22%;
+  top: 38%;
+  animation-delay: 0.7s;
+}
+
+.login-orbit-node-ball {
+  left: 48%;
+  bottom: 24%;
+  height: 0.76rem;
+  width: 0.76rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
+  animation: login-ball-hop 4.8s ease-in-out infinite;
+}
+
+.login-orbit-card {
+  position: absolute;
+  inset: auto 1rem 1rem 1rem;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: 1.25rem;
+  background: rgba(8, 8, 7, 0.72);
+  padding: 1rem 1rem 1.05rem;
+  backdrop-filter: blur(14px);
+}
+
+.login-probability-track {
+  position: relative;
+  overflow: hidden;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.login-probability-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(199, 251, 69, 0.52), rgba(199, 251, 69, 1), rgba(236, 255, 180, 0.88));
+  animation: login-bar-breathe 3.2s ease-in-out infinite;
+}
+
+.login-signal-row {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.login-signal-row::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(199, 251, 69, 0.35), transparent);
+}
+
+.login-signal-marker {
+  height: 0.75rem;
+  width: 0.75rem;
+  border-radius: 999px;
+  background: rgba(199, 251, 69, 0.9);
+  box-shadow: 0 0 18px rgba(199, 251, 69, 0.38);
+  animation: pulse-dot 1.9s ease-in-out infinite;
+}
+
+.login-auth-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  background:
+    radial-gradient(circle at top right, rgba(199, 251, 69, 0.08), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+    rgba(255, 255, 255, 0.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 26px 60px rgba(0, 0, 0, 0.26);
+}
+
+.login-auth-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 18%, rgba(255, 255, 255, 0.05) 42%, transparent 68%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.login-input {
+  border-color: rgba(244, 239, 228, 0.1);
+  background: rgba(8, 8, 7, 0.4);
+}
+
+.login-admin-credentials {
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent 48%),
+    rgba(8, 8, 7, 0.36);
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(8%, -6%);
+  }
+  50% {
+    transform: translate(-6%, 4%);
+  }
+  75% {
+    transform: translate(4%, 8%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes analysis-scan {
+  0%,
+  100% {
+    transform: translateY(-26%);
+  }
+  50% {
+    transform: translateY(62%);
+  }
+}
+
+@keyframes sheen-pass {
+  0%,
+  42% {
+    transform: translateX(-140%);
+  }
+  58% {
+    transform: translateX(140%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes loader-slide {
+  0% {
+    transform: translateX(-130%);
+  }
+  50% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes shimmer-block {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes login-ring-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
+@keyframes login-node-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.96);
+  }
+  50% {
+    transform: translate(14px, 10px) scale(1.08);
+  }
+}
+
+@keyframes login-ball-hop {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-14px, -18px) scale(1.08);
+  }
+}
+
+@keyframes login-bar-breathe {
+  0%,
+  100% {
+    filter: saturate(0.92) brightness(0.96);
+  }
+  50% {
+    filter: saturate(1.08) brightness(1.08);
+  }
+}
+
+@keyframes terminal-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell-stage::after,
+  .broadcast-radar::after,
+  .broadcast-dot-live,
+  .terminal-ticker-track,
+  .app-loader-bar::after,
+  .fixture-skeleton,
+  .analysis-loader-scan,
+  .analysis-loader-barline span,
+  .login-orbit-ring-outer,
+  .login-orbit-ring-inner,
+  .login-orbit-sweep,
+  .login-orbit-node-home,
+  .login-orbit-node-away,
+  .login-orbit-node-ball,
+  .login-probability-fill,
+  .login-signal-marker {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===========================================================================
+   Polish layer
+   A single scale for radius, spacing, and type so every card, panel, tile and
+   label across the app is measured against the same ruler instead of ad-hoc
+   per-page values.
+   =========================================================================== */
+
+:root {
+  --radius-shell: 1.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 0.9rem;
+  --radius-control: 0.75rem;
+
+  --pad-card: 1.5rem;
+  --pad-panel: 1rem;
+
+  --text-eyebrow: 0.75rem;
+  --text-label: 0.75rem;
+  --text-help: 0.875rem;
+  --text-body: 1rem;
+
+  /* Wide enough that a 2000px display has no visible gutters, while still
+     capping line length on ultra-wide monitors. */
+  --page-max: 132rem;
+}
+
+.page-shell {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: var(--page-max);
+}
+
+/* --- Structural primitives ------------------------------------------------ */
+
+.ui-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, rgba(21, 19, 17, 0.92), rgba(11, 10, 9, 0.98)),
+    rgba(22, 20, 18, 0.92);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.3);
+}
+
+.ui-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 32%, rgba(199, 251, 69, 0.03));
+  pointer-events: none;
+}
+
+.ui-card > * {
+  position: relative;
+}
+
+/* A card hosting a popover (the league picker) must neither clip it nor sit
+   below the sections that follow it in document order. The paired rule lives
+   with .broadcast-card above; both selectors are kept in sync there. */
+.ui-card.overflow-visible {
+  overflow: visible;
+}
+
+.ui-panel {
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ui-panel-quiet {
+  border: 1px solid rgba(244, 239, 228, 0.06);
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+/* --- Type ----------------------------------------------------------------- */
+
+.ui-eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+}
+
+.ui-eyebrow-signal {
+  color: rgba(199, 251, 69, 0.86);
+}
+
+.ui-title {
+  font-family: "Syne", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.ui-title-lg {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.85rem, 2.3vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+
+.ui-subtitle {
+  margin-top: 0.4rem;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.ui-body {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-copy);
+}
+
+.ui-help {
+  font-size: var(--text-help);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* --- Tiles ---------------------------------------------------------------- */
+
+.ui-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid rgba(244, 239, 228, 0.08);
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ui-tile-label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-tile-value {
+  font-family: "Syne", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.ui-tile-value-sm {
+  font-size: 1.3rem;
+}
+
+.ui-tile-help {
+  font-size: var(--text-help);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+/* Tile grid that never collapses into unreadable one-word columns. */
+.ui-tile-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+}
+
+.ui-tile-grid-wide {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+/* --- Misc ----------------------------------------------------------------- */
+
+.ui-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(244, 239, 228, 0.2), rgba(244, 239, 228, 0.03));
+}
+
+.ui-scroll-list {
+  max-height: 26rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 239, 228, 0.18) transparent;
+}
+
+.ui-scroll-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ui-scroll-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(244, 239, 228, 0.18);
+}
+
+.ui-longform {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Normalise native form controls inside the polish layer. */
+.ui-textarea {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.75rem 0.9rem;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink);
+  outline: none;
+  resize: vertical;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 239, 228, 0.18) transparent;
+}
+
+.ui-textarea:focus {
+  border-color: rgba(199, 251, 69, 0.34);
+  box-shadow: 0 0 0 4px rgba(199, 251, 69, 0.08);
+}
+
+
+/* League picker: side-by-side groups on wide screens.
+
+   Stacked vertically the three groups ran ~970px tall, so the menu had to be
+   scrolled to reach the World Cup. The domestic group (8 leagues, 2-up) is
+   tall enough to sit beside the other two stacked in a second column, which
+   brings the whole menu back under ~360px.
+
+   The menu is anchored to the trigger's left edge, so the wider layout can
+   only be granted once it is certain to fit. The breakpoint is tied to the
+   control strip's own `xl` (1280px) split: below that the card collapses to a
+   single column, the filter row spans its full width, and the trigger moves
+   far enough right that an 832px menu runs off-screen (measured: 33px over at
+   1216px). At 1280px the trigger leaves ~965px of room. */
+@media (min-width: 80rem) {
+  .league-picker-menu {
+    width: min(52rem, calc(100vw - 2.5rem));
+  }
+
+  .league-picker-menu-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* Domestic spans both rows and is the tallest item, so auto rows would
+       share its surplus height between the two right-hand groups and open a
+       gap under European Nights. Pin row 1 to its content instead. */
+    grid-template-rows: min-content 1fr;
+  }
+
+  /* One league per row here. Two-up inside a half-width column left roughly
+     90px for the name, which wrapped "Premier League" onto two lines. */
+  .league-picker-group--domestic .league-picker-group-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .league-picker-group--domestic {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    border-right: 1px solid rgba(244, 239, 228, 0.08);
+  }
+
+  .league-picker-group--european {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .league-picker-group--international {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Vertical rules replace the stacked layout's horizontal dividers. */
+  .league-picker-group--european + .league-picker-group--international {
+    border-top: 1px solid rgba(244, 239, 228, 0.08);
+  }
+
+  .league-picker-group--domestic + .league-picker-group--european {
+    border-top: none;
+  }
+
+  /* The right column is narrow; its flavour text would wrap onto three lines
+     and reintroduce the height this layout just removed. */
+  .league-picker-group--european .league-picker-group-description,
+  .league-picker-group--international .league-picker-group-description {
+    display: none;
+  }
+}
+
+
+.league-picker-menu-shell::-webkit-scrollbar {
+  width: 6px;
+}
+
+.league-picker-menu-shell::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(244, 239, 228, 0.18);
+}

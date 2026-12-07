@@ -1,0 +1,138 @@
+{
+  "version": "joint_market_v1",
+  "generatedAt": "2026-07-07T15:38:26.893427+00:00",
+  "datasetRows": 104602,
+  "gate": {
+    "status": "passed",
+    "pairs": {
+      "over25_btts": {
+        "rows": 32523,
+        "oofLogLossProd": 0.714735,
+        "oofLogLossStruct": 0.663319,
+        "logLossDeltaNats": 0.051416,
+        "bootstrapT": 28.44,
+        "meanDelta": 0.1316,
+        "frechetClampedShare": 0.0,
+        "passed": true
+      },
+      "home_over25": {
+        "rows": 32523,
+        "oofLogLossProd": 0.530534,
+        "oofLogLossStruct": 0.525854,
+        "logLossDeltaNats": 0.00468,
+        "bootstrapT": 8.45,
+        "meanDelta": 0.0416,
+        "frechetClampedShare": 0.0,
+        "passed": true
+      },
+      "home_btts": {
+        "rows": 32523,
+        "oofLogLossProd": 0.473126,
+        "oofLogLossStruct": 0.470899,
+        "logLossDeltaNats": 0.002226,
+        "bootstrapT": 5.4,
+        "meanDelta": -0.0287,
+        "frechetClampedShare": 0.0,
+        "passed": true
+      }
+    },
+    "calibration": true
+  },
+  "defaults": {
+    "deltaShrink": 1.0534,
+    "overProbBuckets": [
+      {
+        "minOverProb": 0.0,
+        "maxOverProb": 0.35,
+        "deltaShrink": 1.024,
+        "sampleSize": 1340
+      },
+      {
+        "minOverProb": 0.35,
+        "maxOverProb": 0.45,
+        "deltaShrink": 1.0657,
+        "sampleSize": 7182
+      },
+      {
+        "minOverProb": 0.45,
+        "maxOverProb": 0.55,
+        "deltaShrink": 1.022,
+        "sampleSize": 8311
+      },
+      {
+        "minOverProb": 0.55,
+        "maxOverProb": 0.65,
+        "deltaShrink": 1.0925,
+        "sampleSize": 5361
+      },
+      {
+        "minOverProb": 0.65,
+        "maxOverProb": 1.0,
+        "deltaShrink": 1.0814,
+        "sampleSize": 1842
+      }
+    ],
+    "rhoJoint": null
+  },
+  "leagues": {
+    "2. Bundesliga": {
+      "deltaShrink": 0.9665,
+      "sampleSize": 1530
+    },
+    "Bundesliga": {
+      "deltaShrink": 0.9818,
+      "sampleSize": 1530
+    },
+    "Championship": {
+      "deltaShrink": 0.9566,
+      "sampleSize": 2760
+    },
+    "Eredivisie": {
+      "deltaShrink": 0.9193,
+      "sampleSize": 1456
+    },
+    "La Liga": {
+      "deltaShrink": 1.0225,
+      "sampleSize": 1900
+    },
+    "Ligue 1": {
+      "deltaShrink": 1.0603,
+      "sampleSize": 1725
+    },
+    "Ligue 2": {
+      "deltaShrink": 1.0106,
+      "sampleSize": 1799
+    },
+    "Premier League": {
+      "deltaShrink": 0.9782,
+      "sampleSize": 1900
+    },
+    "Primeira Liga": {
+      "deltaShrink": 1.0187,
+      "sampleSize": 1530
+    },
+    "Segunda Division": {
+      "deltaShrink": 1.0278,
+      "sampleSize": 2310
+    },
+    "Serie A": {
+      "deltaShrink": 1.074,
+      "sampleSize": 1900
+    },
+    "Serie B": {
+      "deltaShrink": 0.9808,
+      "sampleSize": 1897
+    },
+    "Super Lig": {
+      "deltaShrink": 1.0042,
+      "sampleSize": 1799
+    }
+  },
+  "diagnostics": {
+    "covOverBtts": 0.1387,
+    "covConditional": 0.1323,
+    "covHomeOver": 0.0443,
+    "covHomeBtts": -0.0347,
+    "fittedRows": 32523
+  }
+}

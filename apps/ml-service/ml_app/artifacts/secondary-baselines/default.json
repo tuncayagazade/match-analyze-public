@@ -1,0 +1,118 @@
+{
+  "version": "historical-2026-05-26",
+  "leagues": {
+    "__global__": {
+      "rho": -0.06,
+      "cornersMean": 9.2,
+      "cornersDispersion": 11.8,
+      "cardsMean": 4.4,
+      "cardsDispersion": 6,
+      "cardsStd": 1.4,
+      "refereeCardBoost": {}
+    },
+    "Premier League": {
+      "cornersMean": 10.704,
+      "cardsMean": 3.4864,
+      "cornersDispersion": 12.7243,
+      "cardsDispersion": 4.0678,
+      "cardsStd": 2.0169,
+      "refereeCardBoost": {}
+    },
+    "Super Lig": {
+      "cornersMean": 9.6307,
+      "cardsMean": 4.8031,
+      "cornersDispersion": 10.9137,
+      "cardsDispersion": 6.4002,
+      "cardsStd": 2.5299,
+      "refereeCardBoost": {}
+    },
+    "Ligue 2": {
+      "cornersMean": 9.1436,
+      "cardsMean": 4.0132,
+      "cornersDispersion": 10.7438,
+      "cardsDispersion": 4.3658,
+      "cardsStd": 2.0895,
+      "refereeCardBoost": {}
+    },
+    "Ligue 1": {
+      "cornersMean": 9.5046,
+      "cardsMean": 3.7869,
+      "cornersDispersion": 11.2355,
+      "cardsDispersion": 3.9314,
+      "cardsStd": 1.9828,
+      "refereeCardBoost": {}
+    },
+    "Bundesliga": {
+      "cornersMean": 9.8425,
+      "cardsMean": 3.8783,
+      "cornersDispersion": 11.6278,
+      "cardsDispersion": 4.2773,
+      "cardsStd": 2.0682,
+      "refereeCardBoost": {}
+    },
+    "Championship": {
+      "cornersMean": 10.6331,
+      "cardsMean": 3.3988,
+      "cornersDispersion": 12.5153,
+      "cardsDispersion": 3.9773,
+      "cardsStd": 1.9943,
+      "refereeCardBoost": {}
+    },
+    "2. Bundesliga": {
+      "cornersMean": 10.1311,
+      "cardsMean": 4.4591,
+      "cornersDispersion": 11.5239,
+      "cardsDispersion": 4.7017,
+      "cardsStd": 2.1683,
+      "refereeCardBoost": {}
+    },
+    "Eredivisie": {
+      "cornersMean": 10.263,
+      "cardsMean": 3.1799,
+      "cornersDispersion": 12.1681,
+      "cardsDispersion": 4.0481,
+      "cardsStd": 2.012,
+      "refereeCardBoost": {}
+    },
+    "Primeira Liga": {
+      "cornersMean": 10.0437,
+      "cardsMean": 5.401,
+      "cornersDispersion": 12.0493,
+      "cardsDispersion": 7.1673,
+      "cardsStd": 2.6772,
+      "refereeCardBoost": {}
+    },
+    "Serie B": {
+      "cornersMean": 9.7518,
+      "cardsMean": 5.137,
+      "cornersDispersion": 11.0925,
+      "cardsDispersion": 5.093,
+      "cardsStd": 2.2568,
+      "refereeCardBoost": {}
+    },
+    "Serie A": {
+      "cornersMean": 10.1374,
+      "cardsMean": 4.7108,
+      "cornersDispersion": 12.2144,
+      "cardsDispersion": 4.5515,
+      "cardsStd": 2.1334,
+      "refereeCardBoost": {}
+    },
+    "La Liga": {
+      "cornersMean": 9.9895,
+      "cardsMean": 5.3274,
+      "cornersDispersion": 11.9704,
+      "cardsDispersion": 6.0676,
+      "cardsStd": 2.4633,
+      "refereeCardBoost": {}
+    },
+    "Segunda Division": {
+      "cornersMean": 9.2957,
+      "cardsMean": 5.2695,
+      "cornersDispersion": 10.5282,
+      "cardsDispersion": 6.1602,
+      "cardsStd": 2.482,
+      "refereeCardBoost": {}
+    }
+  }
+}

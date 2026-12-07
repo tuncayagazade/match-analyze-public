@@ -1,0 +1,51 @@
+{
+  "name": "match-analyze-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @match-analyze/api",
+    "dev:api": "npm run dev --workspace @match-analyze/api",
+    "dev:web": "npm run dev --workspace @match-analyze/web",
+    "dev:worker": "npm run dev --workspace @match-analyze/worker",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test --workspace @match-analyze/e2e",
+    "lint": "npm run lint --workspaces --if-present",
+    "verify:local": "node infra/scripts/verify-local.mjs",
+    "backtest:report": "tsx infra/scripts/backtest-calibration-refresh.ts",
+    "train:export": "tsx infra/scripts/export-training-dataset.ts",
+    "train:research": "node infra/scripts/run-ml-training.mjs ml_app.training.research_cli",
+    "train:market-surprise": "node infra/scripts/run-ml-training.mjs ml_app.training.market_surprise_cli",
+    "research:expanded-markets": "tsx infra/scripts/expanded-market-research.ts",
+    "calibration:report": "tsx infra/scripts/backtest-calibration-refresh.ts",
+    "calibration:refresh": "tsx infra/scripts/backtest-calibration-refresh.ts --write-artifacts",
+    "db:generate": "npm run db:generate --workspace @match-analyze/db",
+    "db:migrate": "npm run db:migrate --workspace @match-analyze/db",
+    "db:deploy": "npm run db:deploy --workspace @match-analyze/db",
+    "db:reset": "npm run db:reset --workspace @match-analyze/db",
+    "db:seed": "npm run db:seed --workspace @match-analyze/db",
+    "historical:prepare-world-cup": "node infra/scripts/prepare-world-cup-historical.mjs",
+    "db:import:historical": "node infra/scripts/import-historical.mjs",
+    "db:import:ls-odds": "tsx packages/db/prisma/import-ls-odds.ts",
+    "free-data:refresh": "tsx infra/scripts/refresh-free-data.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.21.0"
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

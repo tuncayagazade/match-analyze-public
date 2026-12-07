@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "version": "astra-high-score-shape-2026-09-07-v1",
+  "status": "passed",
+  "method": "conditional_high_score_exponential_v1",
+  "coefficients": [
+    0.0458608770739469,
+    -0.08813702888850031,
+    -0.17246774851112803
+  ],
+  "trainedBefore": "2024-01-01T00:00:00+00:00",
+  "validUntil": "2027-01-01T00:00:00+00:00",
+  "trainingRows": 89736,
+  "regularization": 100,
+  "featureNames": [
+    "total_goals_div_4",
+    "log_factorial_sum_div_6",
+    "absolute_margin_div_3"
+  ],
+  "protectedEvents": [
+    "every_score_below_three_total_goals",
+    "winner_x_over25_x_btts_joint_groups"
+  ],
+  "activation": "complete_timestamped_market_anchor_at_preclose_closing_or_prematch_live",
+  "liveTransferPolicy": "same_fixed_coefficients_pass_preclose_and_closing; actual_runtime_synthetic_sensitivity_passes; no_prospective_live_claim",
+  "evidence": {
+    "precloseReport": "astra-score-shape-preclose-2026-09-07.json",
+    "precloseReportSha256": "384f18eb132914139df1b9bdd439c0e732e40ea438f9a83408f46b7ec2b70200",
+    "transferReport": "astra-score-shape-transfer-2026-09-07.json",
+    "transferReportSha256": "060d611c4b4a9ddd7e526195ca37f3a65a4471c974f0b7bf401fbad429f5d7be",
+    "evaluatedRows": 10932,
+    "exactScore": {
+      "logLossImprovement": {
+        "estimate": 0.00178292,
+        "lower95": 0.00092818,
+        "upper95": 0.00281528,
+        "positiveShare": 1.0,
+        "samples": 2000,
+        "blockMonths": 3,
+        "calendarMonths": 26
+      },
+      "brierImprovement": {
+        "estimate": 0.00010241,
+        "lower95": 3.119e-05,
+        "upper95": 0.00018868,
+        "positiveShare": 0.998,
+        "samples": 2000,
+        "blockMonths": 3,
+        "calendarMonths": 26
+      }
+    },
+    "winningMargin": {
+      "logLossImprovement": {
+        "estimate": 0.00139653,
+        "lower95": 0.00084345,
+        "upper95": 0.00201914,
+        "positiveShare": 1.0,
+        "samples": 2000,
+        "blockMonths": 3,
+        "calendarMonths": 26
+      },
+      "brierImprovement": {
+        "estimate": 0.00034795,
+        "lower95": 0.00024786,
+        "upper95": 0.00047249,
+        "positiveShare": 1.0,
+        "samples": 2000,
+        "blockMonths": 3,
+        "calendarMonths": 26
+      },
+      "discreteCrps": {
+        "before": 0.846694164505825,
+        "after": 0.8461376298178829,
+        "improvement": {
+          "estimate": 0.00055653,
+          "lower95": 0.00026124,
+          "upper95": 0.00080252,
+          "positiveShare": 0.9995,
+          "samples": 2000,
+          "blockMonths": 3,
+          "calendarMonths": 26
+        }
+      }
+    }
+  }
+}

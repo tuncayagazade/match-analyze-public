@@ -1,0 +1,453 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum AnalysisJobStatus {
+  queued
+  running
+  completed
+  failed
+}
+
+enum AnalysisStage {
+  base_data
+  intelligence
+  form
+  odds
+  historical
+  prediction
+  explanation
+  compile
+}
+
+enum AnalysisEventState {
+  queued
+  running
+  warning
+  completed
+  failed
+}
+
+enum SourceHealthStatus {
+  healthy
+  degraded
+  down
+}
+
+enum HomeAwayFlag {
+  home
+  away
+}
+
+enum DataState {
+  fresh
+  stale
+  partial
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(user)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  refreshTokens RefreshToken[]
+  analysisJobs  AnalysisJob[]
+  demoBetAccount DemoBetAccount?
+  demoBets      DemoBet[]
+}
+
+model RefreshToken {
+  id         String   @id @default(cuid())
+  tokenHash  String
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime @default(now())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AnalysisJob {
+  id            String              @id @default(cuid())
+  matchId       String
+  status        AnalysisJobStatus   @default(queued)
+  currentStage  AnalysisStage?
+  progress      Int                 @default(0)
+  warnings      Json?
+  result        Json?
+  errorMessage  String?
+  completedAt   DateTime?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  startedById   String?
+  startedBy     User?               @relation(fields: [startedById], references: [id], onDelete: SetNull)
+  events        AnalysisStageEvent[]
+  demoBets      DemoBet[]
+
+  @@index([matchId, status])
+  @@index([createdAt])
+}
+
+model AnalysisStageEvent {
+  id         String             @id @default(cuid())
+  jobId      String
+  stage      AnalysisStage
+  state      AnalysisEventState
+  progress   Int
+  message    String
+  metadata   Json?
+  createdAt  DateTime           @default(now())
+  job        AnalysisJob        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, createdAt])
+}
+
+model Match {
+  id            String         @id
+  date          DateTime
+  isHistorical  Boolean        @default(false)
+  league        String
+  leagueId      String?
+  country       String?
+  season        Int?
+  homeTeam      String
+  homeTeamId    String?
+  awayTeam      String
+  awayTeamId    String?
+  venue         String?
+  venueCity     String?
+  venueCountry  String?
+  venueLatitude Float?
+  venueLongitude Float?
+  referee       String?
+  weather       String?
+  weatherDetails Json?
+  weatherUpdatedAt DateTime?
+  kickoffTimezone String?
+  status        String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  stats         MatchStat?
+  forms         TeamForm[]
+  oddsSnapshots OddsSnapshot[]
+  predictions   Prediction[]
+  sources       MatchSource[]
+  demoBets      DemoBet[]
+
+  @@index([date, league])
+  @@index([isHistorical, date, league])
+}
+
+model DemoBetAccount {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  startingBalance Float   @default(100)
+  balance       Float     @default(100)
+  totalStaked   Float     @default(0)
+  totalReturned Float     @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bets          DemoBet[]
+}
+
+model DemoBet {
+  id                String    @id @default(cuid())
+  userId            String
+  accountId         String
+  jobId             String
+  matchId           String
+  recommendationId  String
+  recommendationKey String
+  market            String
+  selection         String
+  label             String
+  lineValue         Float?
+  oddsValue         Float
+  stake             Float
+  status            String    @default("pending")
+  placedAt          DateTime  @default(now())
+  settledAt         DateTime?
+  payout            Float?
+  profitLoss        Float?
+  settlementReason  String?
+  recommendation    Json
+  resultSnapshot    Json?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account           DemoBetAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  job               AnalysisJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  match             Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId, recommendationKey])
+  @@index([userId, placedAt])
+  @@index([status, matchId])
+  @@index([matchId])
+}
+
+model Referee {
+  id             String                  @id @default(cuid())
+  canonicalName  String
+  normalizedName String                  @unique
+  providerIds    Json?
+  country        String?
+  nationality    String?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  profiles       RefereeSeasonProfile[]
+
+  @@index([canonicalName])
+}
+
+model RefereeSeasonProfile {
+  id                   String   @id @default(cuid())
+  refereeId            String
+  provider             String
+  competition          String
+  season               Int
+  sampleSize           Int      @default(0)
+  foulsPerMatch        Float?
+  cardsPerMatch        Float?
+  yellowCardsPerMatch  Float?
+  redCardsPerMatch     Float?
+  penaltiesPerMatch    Float?
+  varMomentsPerMatch   Float?
+  homePenaltyShare     Float?
+  homeFoulDifferential Float?
+  homeCardDifferential Float?
+  sourcePayload        Json?
+  computedAt           DateTime @default(now())
+  syncedAt             DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  referee              Referee  @relation(fields: [refereeId], references: [id], onDelete: Cascade)
+
+  @@unique([refereeId, provider, competition, season])
+  @@index([provider, competition, season])
+  @@index([refereeId, computedAt])
+}
+
+model MatchStat {
+  id              String  @id @default(cuid())
+  matchId         String  @unique
+  homeGoals       Int?
+  awayGoals       Int?
+  homeXg          Float?
+  awayXg          Float?
+  xgSource        String?
+  halfTimeHomeGoals Int?
+  halfTimeAwayGoals Int?
+  homeCorners     Int?
+  awayCorners     Int?
+  homeCards       Int?
+  awayCards       Int?
+  homeShots       Int?
+  awayShots       Int?
+  homeShotsOnTarget Int?
+  awayShotsOnTarget Int?
+  homeFouls       Int?
+  awayFouls       Int?
+  homeYellowCards Int?
+  awayYellowCards Int?
+  homeRedCards    Int?
+  awayRedCards    Int?
+  attendance      Int?
+  possessionHome  Float?
+  extraStats      Json?
+  match           Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+}
+
+model TeamForm {
+  id                 String        @id @default(cuid())
+  teamId             String
+  teamName           String
+  matchId            String
+  last5Results       Json
+  avgGoalsScored     Float
+  avgGoalsConceded   Float
+  xgFor              Float?
+  xgAgainst          Float?
+  xgDiff             Float?
+  xgSampleSize       Int?
+  xgSource           String?
+  homeAwayFlag       HomeAwayFlag
+  strengthRating     Float?
+  provider           String?
+  dataState          DataState     @default(stale)
+  syncedAt           DateTime?
+  createdAt          DateTime      @default(now())
+  match              Match         @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, matchId, homeAwayFlag])
+  @@index([teamId, createdAt])
+}
+
+model TeamSeasonMetric {
+  id              String   @id @default(cuid())
+  teamId          String?
+  teamName        String
+  season          Int?
+  competition     String?
+  competitionCode String?
+  xgFor           Float
+  xgAgainst       Float
+  sampleSize      Int?
+  source          String
+  syncedAt        DateTime?
+  metadata        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([teamId, season, competitionCode, syncedAt])
+  @@index([teamName, season, competitionCode, syncedAt])
+}
+
+model TeamLineupAppearance {
+  id           String   @id @default(cuid())
+  teamId       String?
+  teamName     String
+  matchId      String?
+  matchDate    DateTime
+  playerName   String
+  position     String?
+  started      Boolean
+  minutesPlayed Int
+  source       String
+  syncedAt     DateTime?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  @@index([teamId, matchDate])
+  @@index([teamName, matchDate])
+  @@index([teamId, playerName, matchDate])
+}
+
+model TeamLineupSyncState {
+  id              String   @id @default(cuid())
+  source          String
+  teamKey         String
+  teamId          String?
+  teamName        String
+  competitionCode String?
+  season          Int?
+  lastAttemptAt   DateTime
+  lastSuccessAt   DateTime?
+  lastRowCount    Int      @default(0)
+  metadata        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([source, teamKey])
+  @@index([source, lastAttemptAt])
+  @@index([teamId, source])
+  @@index([teamName, source])
+}
+
+model MatchSource {
+  id              String    @id @default(cuid())
+  matchId         String
+  provider        String
+  externalMatchId String?
+  dataState       DataState @default(stale)
+  isPrimary       Boolean   @default(false)
+  lastSyncedAt    DateTime?
+  weatherSyncedAt DateTime?
+  formSyncedAt    DateTime?
+  sourcePayload   Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  match           Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, provider])
+  @@unique([provider, externalMatchId])
+  @@index([matchId, isPrimary])
+}
+
+model OddsSnapshot {
+  id                 String    @id @default(cuid())
+  matchId            String
+  source             String
+  bookmaker          String?
+  market             String
+  selection          String
+  phase              String?
+  lineValue          Float?
+  oddsValue          Float
+  impliedProbability Float?
+  fairProbability    Float?
+  metadata           Json?
+  capturedAt         DateTime  @default(now())
+  match              Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, market, capturedAt])
+  @@index([matchId, market, phase, capturedAt])
+  @@index([matchId, source])
+}
+
+model Prediction {
+  id                String             @id @default(cuid())
+  matchId           String
+  predictedWinner   String?
+  predictedGoalsOu  Json?
+  predictedCorners  Float?
+  predictedCards    Float?
+  confidenceScore   Float
+  dataQualityScore  Float?
+  calibrationVersion String?
+  confidenceComponents Json?
+  modelVersion      String
+  rationale         String?
+  markets           Json?
+  createdAt         DateTime           @default(now())
+  match             Match              @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  predictionResults PredictionResult[]
+
+  @@index([matchId, createdAt])
+}
+
+model PredictionResult {
+  id             String     @id @default(cuid())
+  predictionId   String
+  actualOutcome  Json
+  wasCorrect     Boolean
+  trackedAt      DateTime   @default(now())
+  prediction     Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+}
+
+model ScrapeTarget {
+  id         String   @id @default(cuid())
+  key        String   @unique
+  name       String
+  baseUrl    String
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model SourceHealthLog {
+  id             String             @id @default(cuid())
+  sourceKey      String
+  status         SourceHealthStatus
+  responseTimeMs Int?
+  errorMessage   String?
+  metadata       Json?
+  capturedAt     DateTime           @default(now())
+
+  @@index([sourceKey, capturedAt])
+}

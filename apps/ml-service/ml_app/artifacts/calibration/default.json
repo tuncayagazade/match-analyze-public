@@ -1,0 +1,1178 @@
+{
+  "version": "historical-2026-09-07-astra-preclose-calibration-v1",
+  "winnerTemperature": 0.94,
+  "winnerExpectedCalibrationError": 0.0403,
+  "winnerReliabilityMix": 0.18,
+  "over25Temperature": 0.96,
+  "over25ExpectedCalibrationError": 0.0133,
+  "over25ReliabilityMix": 0,
+  "bttsTemperature": 0.98,
+  "bttsExpectedCalibrationError": 0.0294,
+  "bttsReliabilityMix": 0,
+  "bttsFallbackDistillation": {
+    "status": "passed",
+    "passed": true,
+    "model": "ridge_market_distillation_v1",
+    "activation": "direct_btts_missing_and_complete_1x2_and_over25",
+    "sourcePhase": "historical_unknown",
+    "timingPolicy": "isolated_research_only",
+    "featureNames": [
+      "poisson_btts_logit",
+      "total_lambda",
+      "absolute_log_lambda_ratio",
+      "draw_probability"
+    ],
+    "means": [
+      0.070178,
+      2.80015,
+      0.547967,
+      0.24984
+    ],
+    "scales": [
+      0.263312,
+      0.426028,
+      0.415346,
+      0.052839
+    ],
+    "coefficients": [
+      0.142873,
+      0.239669,
+      0.008891,
+      0.004978,
+      0.002603
+    ],
+    "regularization": 0,
+    "blendWeight": 0.25,
+    "gate": {
+      "testSampleSize": 3963,
+      "testStart": "2024-02-03T17:00:00.000Z",
+      "brierImprovement": 0.000215,
+      "logLossImprovement": 0.000443,
+      "brierImprovement95Ci": [
+        0.000071,
+        0.00036
+      ],
+      "expectedCalibrationErrorBefore": 0.02475,
+      "expectedCalibrationErrorAfter": 0.021374,
+      "expectedCalibrationErrorRelativeImprovement": 0.136404
+    },
+    "reason": "Chronological unseen-tail gate improved Brier and log loss with a positive paired-bootstrap interval and reduced ECE by 13.6%."
+  },
+  "reliabilityCurveMetadata": {
+    "schemaVersion": 1,
+    "winner": {
+      "basis": "top_class_confidence",
+      "bins": "confidence_correctness"
+    },
+    "over25": {
+      "basis": "top_class_confidence",
+      "bins": "confidence_correctness"
+    },
+    "btts": {
+      "basis": "top_class_confidence",
+      "bins": "confidence_correctness"
+    }
+  },
+  "winnerReliability": [
+    [
+      0,
+      0.4602
+    ],
+    [
+      0.445,
+      0.4813
+    ],
+    [
+      0.5416,
+      0.5397
+    ],
+    [
+      0.641,
+      0.5952
+    ],
+    [
+      0.7523,
+      0.7778
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "bttsReliability": [
+    [
+      0,
+      0.5596
+    ],
+    [
+      0.6228,
+      0.6957
+    ],
+    [
+      0.714,
+      0.6957
+    ],
+    [
+      1,
+      0.6957
+    ]
+  ],
+  "over25Reliability": [
+    [
+      0,
+      0.5515
+    ],
+    [
+      0.6144,
+      0.661
+    ],
+    [
+      0.7401,
+      0.661
+    ],
+    [
+      0.8853,
+      0.661
+    ],
+    [
+      1,
+      0.661
+    ]
+  ],
+  "marketSkill": {
+    "winner": {
+      "priorEffectiveSampleSize": 24,
+      "global": {
+        "forecastBrierSkill": 0.0571,
+        "marketEdgeSkill": 0,
+        "sampleSize": 500,
+        "effectiveSampleSize": 22.3607
+      },
+      "bands": [
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "forecastBrierSkill": 0.0571,
+          "marketEdgeSkill": 0,
+          "sampleSize": 113,
+          "effectiveSampleSize": 10.6301
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "forecastBrierSkill": 0.0571,
+          "marketEdgeSkill": 0,
+          "sampleSize": 187,
+          "effectiveSampleSize": 13.6748
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "forecastBrierSkill": 0.0571,
+          "marketEdgeSkill": 0,
+          "sampleSize": 126,
+          "effectiveSampleSize": 11.225
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "forecastBrierSkill": 0.0571,
+          "marketEdgeSkill": 0,
+          "sampleSize": 42,
+          "effectiveSampleSize": 6.4807
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "forecastBrierSkill": 0.0571,
+          "marketEdgeSkill": 0,
+          "sampleSize": 27,
+          "effectiveSampleSize": 5.1962
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "forecastBrierSkill": 0.0571,
+          "marketEdgeSkill": 0,
+          "sampleSize": 5,
+          "effectiveSampleSize": 2.2361
+        }
+      ]
+    },
+    "over25": {
+      "priorEffectiveSampleSize": 20,
+      "global": {
+        "forecastBrierSkill": 0.0073,
+        "marketEdgeSkill": 0,
+        "sampleSize": 500,
+        "effectiveSampleSize": 22.3607
+      },
+      "bands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "forecastBrierSkill": 0.0073,
+          "marketEdgeSkill": 0,
+          "sampleSize": 437,
+          "effectiveSampleSize": 20.9045
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "forecastBrierSkill": 0.0073,
+          "marketEdgeSkill": 0,
+          "sampleSize": 59,
+          "effectiveSampleSize": 7.6811
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "forecastBrierSkill": 0.0073,
+          "marketEdgeSkill": 0,
+          "sampleSize": 2,
+          "effectiveSampleSize": 1.4142
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "forecastBrierSkill": 0.0073,
+          "marketEdgeSkill": 0,
+          "sampleSize": 1,
+          "effectiveSampleSize": 1
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "forecastBrierSkill": 0.0073,
+          "marketEdgeSkill": 0,
+          "sampleSize": 1,
+          "effectiveSampleSize": 1
+        }
+      ]
+    },
+    "btts": {
+      "priorEffectiveSampleSize": 20,
+      "global": {
+        "forecastBrierSkill": 0.01,
+        "marketEdgeSkill": 0,
+        "sampleSize": 500,
+        "effectiveSampleSize": 22.3607
+      },
+      "bands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "forecastBrierSkill": 0.01,
+          "marketEdgeSkill": 0,
+          "sampleSize": 470,
+          "effectiveSampleSize": 21.6795
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "forecastBrierSkill": 0.01,
+          "marketEdgeSkill": 0,
+          "sampleSize": 23,
+          "effectiveSampleSize": 4.7958
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "forecastBrierSkill": 0.01,
+          "marketEdgeSkill": 0,
+          "sampleSize": 3,
+          "effectiveSampleSize": 1.7321
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "forecastBrierSkill": 0.01,
+          "marketEdgeSkill": 0,
+          "sampleSize": 4,
+          "effectiveSampleSize": 2
+        }
+      ]
+    }
+  },
+  "marketGates": {
+    "winner": {
+      "status": "passed",
+      "passed": true,
+      "copyMarketWhenFailed": true,
+      "reason": "Chronological out-of-fold gate passed without market or climatology regression.",
+      "sampleSize": 500,
+      "expectedCalibrationError": 0.0403,
+      "brierSkillVsClimatology": 0.0571,
+      "brierSkillVsMarket": 0
+    },
+    "over25": {
+      "status": "passed",
+      "passed": true,
+      "copyMarketWhenFailed": true,
+      "reason": "Chronological out-of-fold gate passed without market or climatology regression.",
+      "sampleSize": 500,
+      "expectedCalibrationError": 0.0133,
+      "brierSkillVsClimatology": 0.0073,
+      "brierSkillVsMarket": 0
+    },
+    "btts": {
+      "status": "passed",
+      "passed": true,
+      "copyMarketWhenFailed": false,
+      "reason": "Chronological out-of-fold gate passed without market or climatology regression.",
+      "sampleSize": 500,
+      "expectedCalibrationError": 0.0294,
+      "brierSkillVsClimatology": 0.01,
+      "brierSkillVsMarket": 0
+    }
+  },
+  "historicalSimilarityV1": {
+    "winner": {
+      "status": "failed",
+      "passed": false,
+      "model": "hybrid_similarity_v1",
+      "sampleSize": 1000,
+      "brierDelta": -0.0026,
+      "logLossDelta": -0.0035,
+      "eceDelta": 0.0017,
+      "reason": "winner: hybrid Brier score does not beat the same-row market baseline; hybrid log loss does not beat the same-row market baseline",
+      "metrics": {
+        "sampleSize": 1000,
+        "brierScore": 0.6172,
+        "logLoss": 1.0293,
+        "expectedCalibrationError": 0.0206,
+        "brierSkillVsClimatology": 0.0462,
+        "brierSkillVsMarket": -0.0096,
+        "logLossSkillVsMarket": -0.0079,
+        "bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 184,
+            "averageConfidence": 0.3827,
+            "accuracy": 0.3913
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 523,
+            "averageConfidence": 0.448,
+            "accuracy": 0.4646
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 224,
+            "averageConfidence": 0.5344,
+            "accuracy": 0.5313
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 69,
+            "averageConfidence": 0.6433,
+            "accuracy": 0.7826
+          }
+        ]
+      },
+      "baseline": {
+        "sampleSize": 1000,
+        "brierScore": 0.6146,
+        "logLoss": 1.0258,
+        "expectedCalibrationError": 0.0189,
+        "brierSkillVsClimatology": 0.0502,
+        "brierSkillVsMarket": -0.0054,
+        "logLossSkillVsMarket": -0.0044,
+        "bins": [
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 212,
+            "averageConfidence": 0.3773,
+            "accuracy": 0.4057
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 425,
+            "averageConfidence": 0.45,
+            "accuracy": 0.4635
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 266,
+            "averageConfidence": 0.5371,
+            "accuracy": 0.5338
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 88,
+            "averageConfidence": 0.6515,
+            "accuracy": 0.7045
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 9,
+            "averageConfidence": 0.708,
+            "accuracy": 0.8889
+          }
+        ]
+      }
+    },
+    "over25": {
+      "status": "failed",
+      "passed": false,
+      "model": "hybrid_similarity_v1",
+      "sampleSize": 1000,
+      "brierDelta": -0.0009,
+      "logLossDelta": -0.0017,
+      "eceDelta": 0.0036,
+      "reason": "over25: hybrid Brier score does not beat the same-row market baseline; hybrid log loss does not beat the same-row market baseline",
+      "metrics": {
+        "sampleSize": 1000,
+        "brierScore": 0.2458,
+        "logLoss": 0.6847,
+        "expectedCalibrationError": 0.0264,
+        "brierSkillVsClimatology": 0.0043,
+        "brierSkillVsMarket": -0.0042,
+        "logLossSkillVsMarket": -0.0031,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 999,
+            "averageConfidence": 0.5326,
+            "accuracy": 0.5586
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 1,
+            "averageConfidence": 0.6008,
+            "accuracy": 1
+          }
+        ]
+      },
+      "baseline": {
+        "sampleSize": 1000,
+        "brierScore": 0.2449,
+        "logLoss": 0.683,
+        "expectedCalibrationError": 0.0228,
+        "brierSkillVsClimatology": 0.0078,
+        "brierSkillVsMarket": -0.0006,
+        "logLossSkillVsMarket": -0.0005,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 992,
+            "averageConfidence": 0.5367,
+            "accuracy": 0.5595
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 8,
+            "averageConfidence": 0.6042,
+            "accuracy": 0.625
+          }
+        ]
+      }
+    },
+    "btts": {
+      "status": "failed",
+      "passed": false,
+      "model": "hybrid_similarity_v1",
+      "sampleSize": 1000,
+      "brierDelta": -0.0006,
+      "logLossDelta": -0.0011,
+      "eceDelta": -0.0161,
+      "reason": "btts: hybrid Brier score does not beat the same-row market baseline; hybrid log loss does not beat the same-row market baseline",
+      "metrics": {
+        "sampleSize": 1000,
+        "brierScore": 0.2476,
+        "logLoss": 0.6883,
+        "expectedCalibrationError": 0.0066,
+        "brierSkillVsClimatology": 0.0094,
+        "brierSkillVsMarket": -0.0059,
+        "logLossSkillVsMarket": -0.0043,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 1000,
+            "averageConfidence": 0.5234,
+            "accuracy": 0.53
+          }
+        ]
+      },
+      "baseline": {
+        "sampleSize": 1000,
+        "brierScore": 0.247,
+        "logLoss": 0.6872,
+        "expectedCalibrationError": 0.0227,
+        "brierSkillVsClimatology": 0.0116,
+        "brierSkillVsMarket": -0.0037,
+        "logLossSkillVsMarket": -0.0027,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 1000,
+            "averageConfidence": 0.5273,
+            "accuracy": 0.55
+          }
+        ]
+      }
+    }
+  },
+  "residualGates": {
+    "winner": {
+      "market_surprise_v2": {
+        "status": "passed",
+        "passed": true,
+        "sampleSize": 76456,
+        "brierDelta": 0.00008758,
+        "logLossDelta": 0.00019225,
+        "brierLower95": 0.00001422,
+        "logLossLower95": 0.00007932,
+        "recentBrierDelta": 0.00016002,
+        "recentLogLossDelta": 0.0003692,
+        "expectedCalibrationError": 0.004,
+        "marketExpectedCalibrationError": 0.0033,
+        "calibrationDistanceIncrease": 0.007949,
+        "largestPositiveLeagueContributionShare": 0.189699,
+        "largestPositiveSourceContributionShare": 0.573462,
+        "robustMarketPriorSettings": 2,
+        "maxAllowedTilt": 0.11791243744531107,
+        "confidenceCap": 0.55,
+        "validatedHorizon": "weekly_preclose",
+        "minimumRuntimeSupport": 2.1972245773362196,
+        "supportedEvaluationRows": 74294,
+        "marketCopiedEvaluationRows": 2162,
+        "runtimeFeatureParity": true,
+        "reason": "Passed 2,000-sample moving three-calendar-month block intervals for log loss and Brier score with a causal runtime-parity feature state. Application requires the validated weekly-preclose horizon and at least eight effective prior matches; sparse rows copy the market exactly."
+      }
+    },
+    "over25": {
+      "xg_form": {
+        "status": "failed",
+        "passed": false,
+        "sampleSize": 538,
+        "brierDelta": 0.0021,
+        "logLossDelta": 0.0043,
+        "eceDelta": 0.0113,
+        "maxAllowedTilt": 0,
+        "confidenceCap": 0.2,
+        "reason": "Disabled: residual schema 1 uses an unsupported ridge pseudo-logit fitter; implement and validate a likelihood-based schema 2 trainer before regeneration."
+      },
+      "similar_odds_history": {
+        "status": "failed",
+        "passed": false,
+        "sampleSize": 538,
+        "brierDelta": 0.0003,
+        "logLossDelta": 0.0006,
+        "eceDelta": 0.0072,
+        "maxAllowedTilt": 0,
+        "confidenceCap": 0.2,
+        "reason": "Disabled: residual schema 1 uses an unsupported ridge pseudo-logit fitter; implement and validate a likelihood-based schema 2 trainer before regeneration."
+      },
+      "schedule_venue_referee": {
+        "status": "failed",
+        "passed": false,
+        "sampleSize": 538,
+        "brierDelta": 0.0002,
+        "logLossDelta": 0.0003,
+        "eceDelta": -0.0084,
+        "maxAllowedTilt": 0,
+        "confidenceCap": 0.2,
+        "reason": "Disabled: residual schema 1 uses an unsupported ridge pseudo-logit fitter; implement and validate a likelihood-based schema 2 trainer before regeneration."
+      },
+      "full_residual_blend": {
+        "status": "failed",
+        "passed": false,
+        "sampleSize": 538,
+        "brierDelta": 0.0001,
+        "logLossDelta": 0.0002,
+        "eceDelta": -0.0031,
+        "maxAllowedTilt": 0,
+        "confidenceCap": 0.2,
+        "reason": "Disabled: residual schema 1 uses an unsupported ridge pseudo-logit fitter; implement and validate a likelihood-based schema 2 trainer before regeneration."
+      }
+    },
+    "btts": {}
+  },
+  "residualModels": {
+    "winner": {
+      "market_surprise_v2": {
+        "schemaVersion": 2,
+        "status": "passed",
+        "market": "winner",
+        "group": "market_surprise_v2",
+        "modelType": "fixed_market_offset_likelihood_v2",
+        "features": [
+          "market_surprise_v2_home_win",
+          "market_surprise_v2_away_win",
+          "market_surprise_v2_home_draw",
+          "market_surprise_v2_away_draw",
+          "market_surprise_v2_support"
+        ],
+        "coefficients": {
+          "home": {
+            "intercept": -0.0013006167347118052,
+            "weights": {
+              "market_surprise_v2_home_win": -0.01426674113806258,
+              "market_surprise_v2_away_win": 0.016997082575020417,
+              "market_surprise_v2_home_draw": -0.0044639771117843605,
+              "market_surprise_v2_away_draw": -0.0021156996919084806,
+              "market_surprise_v2_support": 0.005440636842744341
+            }
+          },
+          "draw": {
+            "intercept": 0.023100264475736012,
+            "weights": {
+              "market_surprise_v2_home_win": 0.0117730666197618,
+              "market_surprise_v2_away_win": 0.006672693656043569,
+              "market_surprise_v2_home_draw": 0.010633230456599418,
+              "market_surprise_v2_away_draw": 0.009918112652449596,
+              "market_surprise_v2_support": -0.005487911871223664
+            }
+          },
+          "away": {
+            "intercept": -0.021799647741024206,
+            "weights": {
+              "market_surprise_v2_home_win": 0.0024936745183007794,
+              "market_surprise_v2_away_win": -0.023669776231063984,
+              "market_surprise_v2_home_draw": -0.006169253344815057,
+              "market_surprise_v2_away_draw": -0.007802412960541114,
+              "market_surprise_v2_support": 0.000047275028479323125
+            }
+          }
+        },
+        "normalization": {
+          "market_surprise_v2_home_win": {
+            "mean": -0.0005396469623643387,
+            "std": 0.09047986089191629,
+            "missingValue": -0.001820729544260163
+          },
+          "market_surprise_v2_away_win": {
+            "mean": -0.000501338590218448,
+            "std": 0.09068263724210802,
+            "missingValue": -0.0016809370144903052
+          },
+          "market_surprise_v2_home_draw": {
+            "mean": 0.010748416093548553,
+            "std": 0.09932259811366626,
+            "missingValue": 0.006345178950159462
+          },
+          "market_surprise_v2_away_draw": {
+            "mean": 0.01081028600388141,
+            "std": 0.09939257314069119,
+            "missingValue": 0.00667343005154264
+          },
+          "market_surprise_v2_support": {
+            "mean": 3.692165008975302,
+            "std": 0.6327327096002964,
+            "missingValue": 3.9346942076373006
+          }
+        },
+        "regularization": {
+          "kind": "l2",
+          "lambda": 10
+        },
+        "maxAllowedTilt": 0.11791243744531107,
+        "probabilityBlendWeight": 0.82370405,
+        "blendMethod": "linear_probability_pool",
+        "requiredRuntimeFeatures": {
+          "market_surprise_weekly_preclose_horizon": 1.0,
+          "market_surprise_v2_support": 2.1972245773362196
+        },
+        "training": {
+          "datasetRows": 104602,
+          "oofSampleSize": 76456,
+          "firstEvaluationDate": "2010-08-06T12:00:00+00:00",
+          "lastEvaluationDate": "2026-04-06T20:45:00+00:00",
+          "featureStateHalfLifeDays": 390,
+          "featureStatePriorMatches": 8,
+          "currentMarketHorizon": "weekly_preclose",
+          "pastMarketPreference": [
+            "closing",
+            "preclose"
+          ],
+          "devigMethod": "power",
+          "expertMarketPriorMass": 0.5
+        }
+      }
+    },
+    "over25": {
+      "xg_form": {
+        "schemaVersion": 1,
+        "status": "passed",
+        "market": "over25",
+        "group": "xg_form",
+        "modelType": "binary_logit_market_plus_residual",
+        "features": [
+          "xg_form_edge",
+          "xg_reversion_edge",
+          "xg_reversion_confidence",
+          "xg_source_quality"
+        ],
+        "coefficients": {
+          "yes": {
+            "intercept": -0.106319,
+            "weights": {
+              "xg_form_edge": -0.015665,
+              "xg_reversion_edge": 0,
+              "xg_reversion_confidence": 0.047821,
+              "xg_source_quality": -0.16746
+            }
+          }
+        },
+        "normalization": {
+          "xg_form_edge": {
+            "mean": -0.043829,
+            "std": 0.482462,
+            "missingValue": -0.043829
+          },
+          "xg_reversion_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "xg_reversion_confidence": {
+            "mean": 0.31779,
+            "std": 0.190503,
+            "missingValue": 0.31779
+          },
+          "xg_source_quality": {
+            "mean": 0.371135,
+            "std": 0.134948,
+            "missingValue": 0.371135
+          }
+        },
+        "regularization": {
+          "ridgeLambda": 24,
+          "coefficientFloor": 0.001,
+          "targetClip": 1.1
+        },
+        "maxAllowedTilt": 0.171,
+        "training": {
+          "sampleSize": 538,
+          "oofSampleSize": 418,
+          "minTrainRows": 120,
+          "firstTrainDate": "2005-08-06T12:00:00.000Z",
+          "lastTrainDate": "2005-09-17T12:00:00.000Z",
+          "firstEvaluationDate": "2005-08-16T12:00:00.000Z",
+          "lastEvaluationDate": "2005-09-17T12:00:00.000Z",
+          "leagueCoverage": {
+            "Bundesliga": 35,
+            "2. Bundesliga": 40,
+            "Championship": 94,
+            "Super Lig": 43,
+            "Ligue 1": 45,
+            "Ligue 2": 61,
+            "Eredivisie": 36,
+            "Premier League": 49,
+            "Primeira Liga": 28,
+            "Serie B": 35,
+            "Serie A": 20,
+            "La Liga": 20,
+            "Segunda Division": 32
+          },
+          "seasonBands": {
+            "2005": 538
+          }
+        },
+        "calibration": {
+          "brierDelta": 0.0021,
+          "logLossDelta": 0.0043,
+          "eceDelta": 0.0113,
+          "marketBrierScore": 0.2412,
+          "residualBrierScore": 0.2391,
+          "marketLogLoss": 0.6753,
+          "residualLogLoss": 0.671,
+          "expectedCalibrationError": 0.0142
+        }
+      },
+      "similar_odds_history": {
+        "schemaVersion": 1,
+        "status": "passed",
+        "market": "over25",
+        "group": "similar_odds_history",
+        "modelType": "binary_logit_market_plus_residual",
+        "features": [
+          "similar_odds_ess",
+          "historical_evidence_strength",
+          "historical_fallback_weight",
+          "historical_edge",
+          "market_top_probability"
+        ],
+        "coefficients": {
+          "yes": {
+            "intercept": -0.10632,
+            "weights": {
+              "similar_odds_ess": -0.084035,
+              "historical_evidence_strength": 0.046101,
+              "historical_fallback_weight": -0.046101,
+              "historical_edge": -0.054459,
+              "market_top_probability": -0.007801
+            }
+          }
+        },
+        "normalization": {
+          "similar_odds_ess": {
+            "mean": 15.418216,
+            "std": 6.381447,
+            "missingValue": 15.418216
+          },
+          "historical_evidence_strength": {
+            "mean": 0.563676,
+            "std": 0.159046,
+            "missingValue": 0.563676
+          },
+          "historical_fallback_weight": {
+            "mean": 0.436324,
+            "std": 0.159046,
+            "missingValue": 0.436324
+          },
+          "historical_edge": {
+            "mean": 0.03767,
+            "std": 0.045773,
+            "missingValue": 0.03767
+          },
+          "market_top_probability": {
+            "mean": 0.49164,
+            "std": 0.105267,
+            "missingValue": 0.49164
+          }
+        },
+        "regularization": {
+          "ridgeLambda": 24,
+          "coefficientFloor": 0.001,
+          "targetClip": 1.1
+        },
+        "maxAllowedTilt": 0.153,
+        "training": {
+          "sampleSize": 538,
+          "oofSampleSize": 418,
+          "minTrainRows": 120,
+          "firstTrainDate": "2005-08-06T12:00:00.000Z",
+          "lastTrainDate": "2005-09-17T12:00:00.000Z",
+          "firstEvaluationDate": "2005-08-16T12:00:00.000Z",
+          "lastEvaluationDate": "2005-09-17T12:00:00.000Z",
+          "leagueCoverage": {
+            "Bundesliga": 35,
+            "2. Bundesliga": 40,
+            "Championship": 94,
+            "Super Lig": 43,
+            "Ligue 1": 45,
+            "Ligue 2": 61,
+            "Eredivisie": 36,
+            "Premier League": 49,
+            "Primeira Liga": 28,
+            "Serie B": 35,
+            "Serie A": 20,
+            "La Liga": 20,
+            "Segunda Division": 32
+          },
+          "seasonBands": {
+            "2005": 538
+          }
+        },
+        "calibration": {
+          "brierDelta": 0.0003,
+          "logLossDelta": 0.0006,
+          "eceDelta": 0.0072,
+          "marketBrierScore": 0.2412,
+          "residualBrierScore": 0.2409,
+          "marketLogLoss": 0.6753,
+          "residualLogLoss": 0.6747,
+          "expectedCalibrationError": 0.0183
+        }
+      },
+      "schedule_venue_referee": {
+        "schemaVersion": 1,
+        "status": "passed",
+        "market": "over25",
+        "group": "schedule_venue_referee",
+        "modelType": "binary_logit_market_plus_residual",
+        "features": [
+          "rest_edge",
+          "motivation_edge",
+          "venue_home_edge",
+          "referee_home_bias",
+          "travel_stress_edge",
+          "kickoff_home_adjustment"
+        ],
+        "coefficients": {
+          "yes": {
+            "intercept": -0.106317,
+            "weights": {
+              "rest_edge": 0,
+              "motivation_edge": 0,
+              "venue_home_edge": 0,
+              "referee_home_bias": -0.050249,
+              "travel_stress_edge": 0,
+              "kickoff_home_adjustment": 0
+            }
+          }
+        },
+        "normalization": {
+          "rest_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "motivation_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "venue_home_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "referee_home_bias": {
+            "mean": 0.000013,
+            "std": 0.000192,
+            "missingValue": 0.000013
+          },
+          "travel_stress_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "kickoff_home_adjustment": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          }
+        },
+        "regularization": {
+          "ridgeLambda": 24,
+          "coefficientFloor": 0.001,
+          "targetClip": 1.1
+        },
+        "maxAllowedTilt": 0.152,
+        "training": {
+          "sampleSize": 538,
+          "oofSampleSize": 418,
+          "minTrainRows": 120,
+          "firstTrainDate": "2005-08-06T12:00:00.000Z",
+          "lastTrainDate": "2005-09-17T12:00:00.000Z",
+          "firstEvaluationDate": "2005-08-16T12:00:00.000Z",
+          "lastEvaluationDate": "2005-09-17T12:00:00.000Z",
+          "leagueCoverage": {
+            "Bundesliga": 35,
+            "2. Bundesliga": 40,
+            "Championship": 94,
+            "Super Lig": 43,
+            "Ligue 1": 45,
+            "Ligue 2": 61,
+            "Eredivisie": 36,
+            "Premier League": 49,
+            "Primeira Liga": 28,
+            "Serie B": 35,
+            "Serie A": 20,
+            "La Liga": 20,
+            "Segunda Division": 32
+          },
+          "seasonBands": {
+            "2005": 538
+          }
+        },
+        "calibration": {
+          "brierDelta": 0.0002,
+          "logLossDelta": 0.0003,
+          "eceDelta": -0.0084,
+          "marketBrierScore": 0.2412,
+          "residualBrierScore": 0.241,
+          "marketLogLoss": 0.6753,
+          "residualLogLoss": 0.675,
+          "expectedCalibrationError": 0.0339
+        }
+      },
+      "full_residual_blend": {
+        "schemaVersion": 1,
+        "status": "passed",
+        "market": "over25",
+        "group": "full_residual_blend",
+        "modelType": "binary_logit_market_plus_residual",
+        "features": [
+          "xg_form_edge",
+          "xg_reversion_edge",
+          "similar_odds_ess",
+          "historical_evidence_strength",
+          "historical_fallback_weight",
+          "team_market_home_lambda_delta",
+          "team_market_away_lambda_delta",
+          "rest_edge",
+          "motivation_edge",
+          "venue_home_edge",
+          "referee_home_bias"
+        ],
+        "coefficients": {
+          "yes": {
+            "intercept": -0.106317,
+            "weights": {
+              "xg_form_edge": -0.018182,
+              "xg_reversion_edge": 0,
+              "similar_odds_ess": -0.079725,
+              "historical_evidence_strength": 0.041495,
+              "historical_fallback_weight": -0.041495,
+              "team_market_home_lambda_delta": 0,
+              "team_market_away_lambda_delta": 0,
+              "rest_edge": 0,
+              "motivation_edge": 0,
+              "venue_home_edge": 0,
+              "referee_home_bias": -0.052282
+            }
+          }
+        },
+        "normalization": {
+          "xg_form_edge": {
+            "mean": -0.043829,
+            "std": 0.482462,
+            "missingValue": -0.043829
+          },
+          "xg_reversion_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "similar_odds_ess": {
+            "mean": 15.418216,
+            "std": 6.381447,
+            "missingValue": 15.418216
+          },
+          "historical_evidence_strength": {
+            "mean": 0.563676,
+            "std": 0.159046,
+            "missingValue": 0.563676
+          },
+          "historical_fallback_weight": {
+            "mean": 0.436324,
+            "std": 0.159046,
+            "missingValue": 0.436324
+          },
+          "team_market_home_lambda_delta": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "team_market_away_lambda_delta": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "rest_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "motivation_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "venue_home_edge": {
+            "mean": 0,
+            "std": 1,
+            "missingValue": 0
+          },
+          "referee_home_bias": {
+            "mean": 0.000013,
+            "std": 0.000192,
+            "missingValue": 0.000013
+          }
+        },
+        "regularization": {
+          "ridgeLambda": 24,
+          "coefficientFloor": 0.001,
+          "targetClip": 1.1
+        },
+        "maxAllowedTilt": 0.151,
+        "training": {
+          "sampleSize": 538,
+          "oofSampleSize": 418,
+          "minTrainRows": 120,
+          "firstTrainDate": "2005-08-06T12:00:00.000Z",
+          "lastTrainDate": "2005-09-17T12:00:00.000Z",
+          "firstEvaluationDate": "2005-08-16T12:00:00.000Z",
+          "lastEvaluationDate": "2005-09-17T12:00:00.000Z",
+          "leagueCoverage": {
+            "Bundesliga": 35,
+            "2. Bundesliga": 40,
+            "Championship": 94,
+            "Super Lig": 43,
+            "Ligue 1": 45,
+            "Ligue 2": 61,
+            "Eredivisie": 36,
+            "Premier League": 49,
+            "Primeira Liga": 28,
+            "Serie B": 35,
+            "Serie A": 20,
+            "La Liga": 20,
+            "Segunda Division": 32
+          },
+          "seasonBands": {
+            "2005": 538
+          }
+        },
+        "calibration": {
+          "brierDelta": 0.0001,
+          "logLossDelta": 0.0002,
+          "eceDelta": -0.0031,
+          "marketBrierScore": 0.2412,
+          "residualBrierScore": 0.2411,
+          "marketLogLoss": 0.6753,
+          "residualLogLoss": 0.6751,
+          "expectedCalibrationError": 0.0286
+        }
+      }
+    },
+    "btts": {}
+  },
+  "winnerPrecloseCalibration": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "method": "rolling_market_multinomial_v1",
+    "activation": "single_source_weekly_preclose_shin_no_external_prediction",
+    "models": {
+      "market_only": {
+        "status": "passed",
+        "slope": 1.090933365599754,
+        "intercepts": {
+          "home": -0.03579846496072146,
+          "draw": 0.04682188190913828,
+          "away": -0.011023416948416813
+        },
+        "trainedBefore": "2026-01-01T00:00:00+00:00",
+        "validFrom": "2026-01-01T00:00:00+00:00",
+        "validUntil": "2027-01-01T00:00:00+00:00",
+        "trainingRows": 28635,
+        "windowYears": 6,
+        "regularization": 100.0
+      },
+      "market_surprise_v2": {
+        "status": "passed",
+        "slope": 1.0967129187870797,
+        "intercepts": {
+          "home": -0.039827089616690584,
+          "draw": 0.03029872964132958,
+          "away": 0.009528359975361002
+        },
+        "trainedBefore": "2026-01-01T00:00:00+00:00",
+        "validFrom": "2026-01-01T00:00:00+00:00",
+        "validUntil": "2027-01-01T00:00:00+00:00",
+        "trainingRows": 28634,
+        "windowYears": 6,
+        "regularization": 100.0
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "arsenal": {
+    "attackRating": 0.82,
+    "defenseRating": 0.79,
+    "tempoRating": 0.73,
+    "aggressionRating": 0.48,
+    "setPieceRating": 0.69
+  },
+  "liverpool": {
+    "attackRating": 0.84,
+    "defenseRating": 0.77,
+    "tempoRating": 0.81,
+    "aggressionRating": 0.56,
+    "setPieceRating": 0.71
+  },
+  "man-city": {
+    "attackRating": 0.91,
+    "defenseRating": 0.88,
+    "tempoRating": 0.76,
+    "aggressionRating": 0.44,
+    "setPieceRating": 0.75
+  },
+  "newcastle": {
+    "attackRating": 0.65,
+    "defenseRating": 0.61,
+    "tempoRating": 0.62,
+    "aggressionRating": 0.54,
+    "setPieceRating": 0.58
+  },
+  "tottenham": {
+    "attackRating": 0.71,
+    "defenseRating": 0.58,
+    "tempoRating": 0.79,
+    "aggressionRating": 0.52,
+    "setPieceRating": 0.62
+  },
+  "chelsea": {
+    "attackRating": 0.67,
+    "defenseRating": 0.63,
+    "tempoRating": 0.68,
+    "aggressionRating": 0.49,
+    "setPieceRating": 0.57
+  }
+}

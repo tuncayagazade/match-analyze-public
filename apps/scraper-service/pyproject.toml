@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scraper-service"
+version = "0.1.0"
+description = "Internal scraper service for match intelligence and odds collection."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.6",
+  "httpx>=0.28.1",
+  "openai>=1.0.0",
+  "uvicorn[standard]>=0.32.1",
+  "pydantic>=2.10.3"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.4", "httpx>=0.28.1"]
+
+[tool.setuptools.packages.find]
+include = ["scraper_app*"]
